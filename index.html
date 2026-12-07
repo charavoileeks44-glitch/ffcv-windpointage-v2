@@ -1,0 +1,3502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFCV — WindPointage V2 | Présentation &amp; Démonstration Fédérale</title>
+  <meta name="description" content="Mini-site de consultation et de démonstration interactive de WindPointage V2 pour la Fédération Française de Char à Voile (FFCV) — modernisation du logiciel historique WindPointage." />
+  <style>
+    :root {
+      --navy-950: #071930;
+      --navy-900: #0B2545;
+      --navy-800: #133A63;
+      --blue-600: #1D5B8C;
+      --blue-500: #2874AD;
+      --blue-100: #E6F0F8;
+      --blue-50: #F2F7FB;
+      --sand-50: #FAF9F6;
+      --sand-100: #F3F0E8;
+      --sand-200: #E5DFD2;
+      --surface: #FFFFFF;
+      --ink-900: #162231;
+      --ink-700: #334357;
+      --ink-500: #5B6B7F;
+      --ink-400: #8594A6;
+      --border: #DCE3EC;
+      --border-soft: #EBF0F5;
+      --green-700: #166547;
+      --green-100: #E3F5EC;
+      --amber-700: #9A5504;
+      --amber-100: #FEF3DC;
+      --coral-700: #B83D1F;
+      --coral-600: #D95333;
+      --coral-100: #FCEAE5;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.05);
+      --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 37, 69, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--ink-900);
+      background: var(--sand-50);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 37, 69, 0.97);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-top {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 3px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #B4CBE0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-header.primary {
+      background: var(--coral-600);
+      border-color: var(--coral-600);
+    }
+
+    .btn-header.primary:hover {
+      background: #C44628;
+    }
+
+    .nav-bar {
+      background: var(--navy-950);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-inner { justify-content: center; }
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #A9C0D8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 12px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .nav-tab:hover { color: #FFFFFF; }
+
+    .nav-tab[aria-current="page"] {
+      color: #FFFFFF;
+    }
+
+    .nav-tab[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--coral-600);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .page-section[hidden] { display: none !important; }
+
+    .page-section {
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Band */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--blue-600) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 30px 32px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9EC5E5;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 31px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      max-width: 840px;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: #DCE8F4;
+      font-size: 15px;
+      max-width: 800px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13px;
+      color: #C4D9EC;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 15px;
+    }
+
+    .hero-meta strong { color: #FFFFFF; }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head:first-child { margin-top: 0; }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--navy-900);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-500);
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-sand {
+      background: var(--sand-100);
+      border: 1px solid var(--sand-200);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-500);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      margin-top: 4px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-navy { background: var(--blue-100); color: var(--navy-900); }
+    .badge-green { background: var(--green-100); color: var(--green-700); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+    .badge-coral { background: var(--coral-100); color: var(--coral-700); }
+    .badge-slate { background: var(--sand-100); color: var(--ink-700); }
+
+    /* Lists */
+    .clean-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink-700);
+      font-size: 14px;
+    }
+
+    .clean-list li { margin-bottom: 6px; }
+    .clean-list li:last-child { margin-bottom: 0; }
+
+    /* Process Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-500);
+      line-height: 1.48;
+    }
+
+    /* Tables (responsive-table pattern: keyboard-scrollable region + sticky thead) */
+    .table-wrap {
+      width: 100%;
+      overflow: auto;
+      max-block-size: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .table-wrap.auto-height {
+      max-block-size: none;
+    }
+
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--blue-600);
+      outline-offset: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    th {
+      background: var(--blue-50);
+      color: var(--navy-900);
+      font-weight: 700;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--ink-700);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; }
+
+    /* Buttons & Controls */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-900);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--blue-50);
+      border-color: var(--blue-500);
+      color: var(--navy-900);
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #FFFFFF;
+    }
+
+    .btn-coral {
+      background: var(--coral-600);
+      border-color: var(--coral-600);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover:not(:disabled) {
+      background: #C44628;
+      border-color: #C44628;
+      color: #FFFFFF;
+    }
+
+    .btn-green {
+      background: var(--green-700);
+      border-color: var(--green-700);
+      color: #FFFFFF;
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: #125239;
+      border-color: #125239;
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+    /* Callouts */
+    .callout {
+      border-left: 3.5px solid var(--blue-600);
+      background: var(--blue-50);
+      padding: 13px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      color: var(--ink-900);
+      margin: 14px 0;
+    }
+
+    .callout.warn { border-left-color: var(--coral-600); background: var(--coral-100); }
+    .callout.ok { border-left-color: var(--green-700); background: var(--green-100); }
+    .callout.tbd { border-left-color: #D97706; background: #FEF3C7; color: #78350F; }
+
+    /* Form inputs */
+    .ctrl, select.ctrl, input.ctrl {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-900);
+    }
+
+    .ctrl:focus {
+      outline: 2px solid var(--blue-500);
+      outline-offset: 1px;
+    }
+
+    /* Sandbox Shell & Accessible Inner Tabs (modern-web-guidance/tabs) */
+    .sandbox-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .sandbox-shell.sunlight {
+      background: #FFFFFF;
+      color: #000000;
+      border: 2px solid #000000;
+      filter: contrast(1.18);
+    }
+
+    .sandbox-topbar {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sandbox-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sandbox-tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--blue-50);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      gap: 4px;
+    }
+
+    .sandbox-tablist::-webkit-scrollbar { display: none; }
+
+    .sandbox-tab {
+      position: relative;
+      flex: none;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-700);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .sandbox-tab:hover { color: var(--navy-900); }
+
+    .sandbox-tab[aria-selected="true"] {
+      color: var(--navy-900);
+    }
+
+    .sandbox-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--blue-600);
+    }
+
+    /* Inner wrapper inside tabpanel so hidden="until-found" renders zero empty padding */
+    .sandbox-panel-inner {
+      padding: 18px;
+    }
+
+    .cockpit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--sand-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .cockpit-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chrono-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy-950);
+      color: #34D399;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .chrono-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chrono-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .cockpit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sail-input {
+      flex: 1;
+      min-width: 120px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      border: 2px solid var(--blue-600);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--navy-950);
+    }
+
+    .quick-letter-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #FFFFFF;
+      color: var(--navy-900);
+      cursor: pointer;
+    }
+
+    .quick-letter-btn:hover {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .passage-list {
+      max-height: 390px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .passage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13px;
+    }
+
+    .passage-row:hover { background: var(--blue-50); }
+
+    /* Sheet 100 (4x25) */
+    .sheet100-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sheet100-col {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .sheet100-col-head {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      background: var(--blue-50);
+      border-bottom: 1px solid var(--border);
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+
+    .sheet100-cell {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink-900);
+    }
+
+    .sheet100-cell:disabled { cursor: default; color: var(--ink-400); }
+    .sheet100-cell:hover:not(:disabled) { background: var(--blue-50); }
+    .sheet100-cell.is-leader { background: var(--green-100); color: var(--green-700); font-weight: 700; }
+    .sheet100-cell.is-match { background: var(--amber-100); color: var(--amber-700); font-weight: 800; }
+    .sheet100-cell.is-selected { background: var(--blue-600); color: #FFFFFF; font-weight: 800; }
+
+    /* Lap by lap */
+    .lap-cell {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .lap-cell.is-focused { background: var(--blue-600); color: #FFFFFF; }
+    .lap-cell.is-suspicious { background: var(--amber-100); color: var(--amber-700); }
+    .lap-cell.is-first { background: var(--green-100); color: var(--green-700); }
+
+    /* Discard & Highlight */
+    .score-discarded { color: var(--coral-700); text-decoration: line-through; opacity: 0.72; }
+    .score-win { color: var(--green-700); font-weight: 800; }
+    .row-podium td { background: #FFFBEB; }
+    .row-leader td { background: #ECFDF5; }
+
+    /* Live TV Dark Preview */
+    .live-stage {
+      background: #081220;
+      color: #E2E8F0;
+      border-radius: var(--radius-lg);
+      border: 1px solid #1E293B;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .live-stage-head {
+      background: #0F1D33;
+      border-bottom: 1px solid #1E293B;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .live-panel {
+      background: #0F1D33;
+      border: 1px solid #1E293B;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .live-panel-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid #1E293B;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38BDF8;
+    }
+
+    .live-stage.tv-mode {
+      font-size: 17px;
+    }
+
+    .live-stage.tv-mode table {
+      font-size: 16.5px;
+    }
+
+    .live-stage table th {
+      background: #081220;
+      color: #94A3B8;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .live-stage table td {
+      color: #E2E8F0;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .live-stage tr.live-fav td {
+      background: rgba(245, 158, 11, 0.18);
+      font-weight: 700;
+    }
+
+    .live-stage tr.live-first td {
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    /* Architecture Diagram */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .arch-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-900);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .arch-box.live-box { border-top-color: var(--green-700); }
+    .arch-box.fed-box { border-top-color: var(--coral-600); }
+
+    .code-block {
+      background: var(--navy-950);
+      color: #DCE8F4;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--sand-100);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-500);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .arch-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cockpit-grid, .live-grid { grid-template-columns: 1fr; }
+      .sheet100-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .header-top { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      main { padding: 18px 14px 48px; }
+      .hero { padding: 22px 18px; }
+      .kpi-grid, .grid-2, .grid-3, .timeline, .arch-flow, .sheet100-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .site-header, .no-print { display: none !important; }
+      .page-section { display: block !important; page-break-after: always; }
+      body { background: #FFFFFF; font-size: 12px; }
+      .card, .table-wrap { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="data:image/png;base64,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" alt="Logo FFCV — Fédération Française de Char à Voile" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">FFCV — WindPointage V2</div>
+          <div class="brand-sub">Portail de présentation &amp; démonstration • Modernisation du logiciel de pointage fédéral</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-header" href="https://github.com/charavoileeks44-glitch/ffcv-windpointage-v2/issues" target="_blank" rel="noopener">
+          <span>Arbitrages GitHub</span>
+        </a>
+        <button class="btn-header primary" type="button" onclick="window.print()">
+          <span>Imprimer / PDF</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Navigation principale">
+      <div class="nav-inner" id="main-nav">
+        <button type="button" class="nav-tab" data-section="overview" aria-current="page">1. Vue d'ensemble</button>
+        <button type="button" class="nav-tab" data-section="compare">2. Comparatif v3 → V2</button>
+        <button type="button" class="nav-tab" data-section="sandbox">3. Bac à sable interactif</button>
+        <button type="button" class="nav-tab" data-section="live">4. Aperçu Live &amp; TV</button>
+        <button type="button" class="nav-tab" data-section="architecture">5. Architecture &amp; Flux Fédéral</button>
+        <button type="button" class="nav-tab" data-section="roadmap">6. Arbitrages &amp; Feuille de route</button>
+        <button type="button" class="nav-tab" data-section="docs">7. Guide pointeurs &amp; Livrables</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- SECTION 1 : VUE D'ENSEMBLE -->
+    <!-- ========================================================= -->
+    <section id="sec-overview" class="page-section">
+      <div class="hero">
+        <div class="hero-eyebrow">Fédération Française de Char à Voile • Dossier de consultation technique</div>
+        <h1>WindPointage V2 : modernisation du logiciel de pointage et de classement des régates</h1>
+        <p>
+          Ce mini-site présente l'application prototype développée à partir du logiciel historique <strong>WindPointage (v3.1.1.3 Windows / .NET)</strong>.
+          Il permet à la Fédération, à la Commission Sportive et aux clubs organisateurs d'évaluer l'ergonomie terrain, de tester les calculs FISLY/FFCV dans un bac à sable interactif et de statuer sur les <strong>6 arbitrages</strong> préalables à un déploiement national.
+        </p>
+        <div class="hero-actions no-print">
+          <button type="button" class="btn btn-coral" data-jump="sandbox">Tester le bac à sable interactif →</button>
+          <button type="button" class="btn-header" data-jump="compare">Voir le comparatif v3 → V2</button>
+          <button type="button" class="btn-header" data-jump="roadmap">Consulter les 6 arbitrages</button>
+        </div>
+        <div class="hero-meta">
+          <span><strong>Statut :</strong> Prototype fonctionnel (Next.js 16 / TypeScript)</span>
+          <span><strong>Base de référence :</strong> WindPointage v3.1.1.3 (.msi Windows)</span>
+          <span><strong>Règlements couverts :</strong> FISLY, Mini 4, Blokart, Grille Morel</span>
+          <span><strong>Tests moteur :</strong> 12/12 tests unitaires passants (Vitest)</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Périmètre applicatif</div>
+          <div class="kpi-value">9 modules + Live</div>
+          <div class="kpi-note">Compétition, Inscriptions, Départs, Pointage, Feuilles 100, Tour/Tour, Jury, Résultats, Guide + Portail Live</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Moteur de classement</div>
+          <div class="kpi-value">3 barèmes</div>
+          <div class="kpi-note">FISLY 0-2-3-4 • Retraits FISLY / Mini 4 / Blokart • Départage officiel • 12 motifs pénalités</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Continuité plage</div>
+          <div class="kpi-value">100 % hors-ligne</div>
+          <div class="kpi-note">Saisie clavier sur PC, Mac ou tablette sans connexion 4G, sauvegarde locale instantanée</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gouvernance FFCV</div>
+          <div class="kpi-value" style="color:var(--amber-700);">6 arbitrages</div>
+          <div class="kpi-note">Hébergement Live, format fédéral JSON, Grille Équitable, reprise .wpf, Extranet, transpondeurs</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Arbitrages fédéraux à trancher avant industrialisation</h2>
+          <p>Synthèse des décisions techniques et sportives attendues. Chaque ligne ouvre un ticket pré-rempli dans le dépôt GitHub.</p>
+        </div>
+        <span class="badge badge-amber">6 points ouverts</span>
+      </div>
+      <div class="table-wrap auto-height" tabindex="0" role="region" aria-label="Synthèse des arbitrages fédéraux" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px;">Réf.</th>
+              <th style="width:24%;">Sujet</th>
+              <th>Question à trancher</th>
+              <th style="width:140px;">Instance</th>
+              <th style="width:105px;">Statut</th>
+              <th style="width:105px;" class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="overview-arb-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Ce que change WindPointage V2 par profil d'utilisateur</h2>
+          <p>Conserver les réflexes acquis sur WindPointage tout en supprimant la dépendance à Windows et au partage réseau local.</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:10px;">Pointeurs &amp; Directeurs de course</span>
+          <h3>Zéro rupture d'habitudes</h3>
+          <ul class="clean-list">
+            <li>Saisie 100 % clavier avec lettre nationale par défaut (<span class="kbd">307</span> + <span class="kbd">Entrée</span> = <code>F307</code>) et <span class="kbd">Ctrl+Z</span>.</li>
+            <li>Feuilles de 100 (4×25) et Contrôle de l'arrivée conservés à l'identique.</li>
+            <li>Bip sonore différencié en cas de double saisie &lt; 8 s et mode <strong>Plein Soleil</strong> haut contraste pour la plage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:10px;">Clubs organisateurs</span>
+          <h3>Multi-OS et zéro installation</h3>
+          <ul class="clean-list">
+            <li>Fonctionne dans un simple navigateur sur Windows, macOS, Linux ou tablette.</li>
+            <li>Import Excel/ODS/CSV et collage 6 colonnes identique à WindPointage + outil de fusion de doublons (<code>F21 → F211</code>).</li>
+            <li>Affichage écran géant / TV sans configurer de partage fichier <code>exchange.wpe</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-coral" style="margin-bottom:10px;">FFCV, Pilotes &amp; Public</span>
+          <h3>Données structurées &amp; Live</h3>
+          <ul class="clean-list">
+            <li>Remontée standardisée via le contrat JSON <code>windpointage-federal-1.0</code> en complément d'Excel et HTML.</li>
+            <li>Page Live mobile pour suivre un pilote favori, les passages et le classement clubs.</li>
+            <li>Journal d'audit horodaté de chaque correction, pénalité ou suppression de manche.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Chaîne complète d'une compétition dans WindPointage V2</h2>
+          <p>Même déroulé chronologique que l'ancien logiciel, enrichi des contrôles automatiques et de la diffusion web.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Compétition &amp; Inscrits</h4>
+          <p>Création ou ouverture <code>.json</code>/<code>.wpf</code>, collage 6 colonnes Excel ou import <code>.xlsx</code>, détection doublons.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Groupes &amp; Départs</h4>
+          <p>Groupes de classes, tirage <strong>Grille Morel</strong> officielle ou <strong>Grille Équitable Multi-Manches</strong> 3 lignes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Pointage plage</h4>
+          <p>Saisie rapide clavier/souris hors-ligne, gestion des non-inscrits temporaires, chrono et alerte doublon &lt; 8 s.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Contrôle &amp; Jury</h4>
+          <p>Feuilles 4×25, <strong>Contrôle de l'arrivée</strong>, vue Tour par tour (alerte saut ≥ 6 places), 12 motifs FISLY.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <h4>Résultats &amp; Live</h4>
+          <p>Barèmes FISLY/Mini 4/Blokart, classement Clubs Top 3, Mode Proclamer, Page Live/TV et export Fédéral JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2 : COMPARATIF V3 -> V2 -->
+    <!-- ========================================================= -->
+    <section id="sec-compare" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Comparatif factuel : WindPointage v3.1.1.3 vs WindPointage V2</h2>
+          <p>Comparaison établie d'après les binaires/notices WindPointage v3.1.1.3 et le code source effectif de <code>windpointage-v2</code>.</p>
+        </div>
+        <span class="badge badge-navy">12 axes comparés</span>
+      </div>
+
+      <div class="table-wrap auto-height" tabindex="0" role="region" aria-label="Tableau comparatif WindPointage v3 versus V2" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:17%;">Domaine</th>
+              <th style="width:31%;">Ancien WindPointage (v3.1.1.3)</th>
+              <th style="width:38%;">WindPointage V2 (Prototype actuel)</th>
+              <th style="width:14%;">Statut V2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plateforme &amp; OS</strong></td>
+              <td>Installeur Windows <code>WP_Setup.exe</code> / <code>.msi</code> (.NET / Visual Basic PowerPacks).</td>
+              <td>Application web (Next.js 16 / React 19). Fonctionne dans tout navigateur (Windows, macOS, Linux, tablette).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Stockage &amp; Fichiers</strong></td>
+              <td>Fichier binaire propriétaire <code>.wpf</code> (<code>.NET BinaryFormatter</code>).</td>
+              <td>Sauvegarde locale navigateur (hors-ligne) + fichier unique ouvert <code>.windpointage.json</code> + lecture best-effort des <code>.wpf</code>.</td>
+              <td><span class="badge badge-amber">WPF partiel</span></td>
+            </tr>
+            <tr>
+              <td><strong>Inscriptions</strong></td>
+              <td>Saisie manuelle ou collage 6 colonnes tabulées depuis Excel. Fusion de 2 inscrits.</td>
+              <td>Collage 6 colonnes conservé + import direct <code>.xlsx/.xls/.ods/.csv</code> (SheetJS), anti-doublon voile, fusion de pilotes (transfert de tous les passages).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Grilles de départ</strong></td>
+              <td>Grille Morel : 1 ligne (&lt; 16 chars) ou multiple de 6 (≥ 16 chars, ex. <code>4 / 18</code>).</td>
+              <td>Grille Morel officielle conservée (algorithme identique) + <strong>Grille Équitable Multi-Manches</strong> (rotation cyclique 3 lignes + miroir latéral + score d'équité).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pointage plage</strong></td>
+              <td>Saisie pavé numérique, lettre nationale par défaut, touches rapides, <code>Ctrl+Z</code>, liste souris, simulateur.</td>
+              <td>Mêmes réflexes clavier + boutons rapides <code>B/G/K/H/F</code> + bip sonore différencié si double saisie &lt; 8 s + inscription temporaire à la volée + Mode Plein Soleil + chrono.</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Feuilles de 100</strong></td>
+              <td>Grille 4×25 miroir des feuilles papier, insertion/remplacement/suppression, Contrôle de l'arrivée.</td>
+              <td>Grille 4×25 paginée par 100, surlignage leader &amp; recherche voile, édition par clic, DSQ manche, bouton <code>Contrôle de l'arrivée</code> automatique.</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Tour par tour</strong></td>
+              <td>Tableau des positions par tour pour repérer les oublis de pointage.</td>
+              <td>Matrice tour par tour cliquable (suivi d'un char) + signalement automatique en orange des sauts anormaux (≥ 6 places en un tour).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Jury &amp; Pénalités</strong></td>
+              <td>12 motifs FISLY codifiés + suppression d'une manche avec renumérotation.</td>
+              <td>Les 12 motifs officiels FISLY exacts + note jury + annulation de manche avec renumérotation par groupe + trace dans le journal d'audit.</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Calcul &amp; Classements</strong></td>
+              <td>Barème FISLY (0, 2, 3… N+1), retraits FISLY / Mini 4 / Blokart, départage, classement équipes, Mode Proclamer.</td>
+              <td>Moteur TypeScript pur couvert par 12 tests Vitest : 0-2-3-4, 3 règles de retraits, départage officiel (meilleures manches puis dernière manche), Top 3 clubs, Mode Proclamer.</td>
+              <td><span class="badge badge-green">Vérifié (12 tests)</span></td>
+            </tr>
+            <tr>
+              <td><strong>Diffusion Live / Écran</strong></td>
+              <td>Fichier <code>exchange.wpe</code> sur dossier réseau local Windows.</td>
+              <td>Pages <code>/live</code> et <code>/live/[slug]</code>, Mode Écran Géant TV, recherche pilote favori, <code>BroadcastChannel</code> (0 latence en double écran) + API HTTP.</td>
+              <td><span class="badge badge-amber">API locale</span></td>
+            </tr>
+            <tr>
+              <td><strong>Exports &amp; Fédéral</strong></td>
+              <td>Exports Excel et pages HTML statiques.</td>
+              <td>Exports Excel (Général, Manche, Équipes), HTML autonome, JSON complet et <strong>Package Fédéral JSON</strong> (<code>windpointage-federal-1.0</code>).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+            <tr>
+              <td><strong>Traçabilité &amp; Audit</strong></td>
+              <td>Fichier texte local <code>logmessages.wpt</code>.</td>
+              <td>Journal d'audit structuré et horodaté intégré dans chaque compétition (début/fin manche, éditions Feuille 100, DSQ, pénalités, fusions).</td>
+              <td><span class="badge badge-green">Implémenté</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Transparence sur les limites actuelles du prototype (avant mise en production fédérale) :</strong>
+        <ul class="clean-list" style="margin-top:6px;">
+          <li><strong>Hébergement Live :</strong> la synchronisation <code>/api/live</code> écrit actuellement dans un dossier local <code>.data/</code> du serveur Next.js. Une diffusion multi-clubs sur internet nécessite un hébergement centralisé + base de données (Arbitrage A1).</li>
+          <li><strong>Reprise des anciens fichiers <code>.wpf</code> :</strong> le format binaire <code>.NET BinaryFormatter</code> étant propriétaire, l'import actuel extrait les métadonnées du nom de fichier et les chaînes lisibles (best-effort). Pour une migration complète d'archives, l'export Excel/TXT depuis WindPointage v3 reste plus fiable (Arbitrage A4).</li>
+          <li><strong>Authentification &amp; Extranet FFCV :</strong> aucune connexion à la base licenciés FFCV ni gestion de comptes clubs n'est encore branchée (Arbitrage A5).</li>
+          <li><strong>Chronométrage matériel :</strong> le champ <code>transponderId</code> existe dans le modèle de données, mais aucun lecteur RFID/transpondeur n'est interfacé (Arbitrage A6).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3 : BAC À SABLE INTERACTIF -->
+    <!-- ========================================================= -->
+    <section id="sec-sandbox" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Bac à sable interactif WindPointage V2</h2>
+          <p>Moteur réel de <code>scoring.ts</code> et <code>starting-grid.ts</code> porté en JavaScript autonome sur le jeu de démonstration (Grand Prix International de Berck — 16 pilotes, 4 clubs, 3 manches).</p>
+        </div>
+        <div class="cockpit-group no-print">
+          <button type="button" class="btn btn-sm" id="sb-sunlight-btn">Mode Plein Soleil : OFF</button>
+          <button type="button" class="btn btn-sm" id="sb-reset-btn">Réinitialiser la démo</button>
+        </div>
+      </div>
+
+      <div class="sandbox-shell" id="sandbox-shell">
+        <div class="sandbox-topbar">
+          <div class="sandbox-title-row">
+            <strong id="sb-comp-name">Grand Prix International de Berck</strong>
+            <span class="badge badge-navy" id="sb-comp-stats">16 chars • 3 manches</span>
+            <span class="badge badge-green">Hors-ligne navigateur actif</span>
+          </div>
+          <div class="cockpit-group">
+            <button type="button" class="btn-header" data-jump="live">Voir l'aperçu Live / TV synchronisé ↗</button>
+          </div>
+        </div>
+
+        <!-- Accessible WAI-ARIA Tablist for Sandbox Sub-Views -->
+        <div class="sandbox-tablist" role="tablist" aria-label="Modules du bac à sable WindPointage V2" id="sb-tablist">
+          <button type="button" class="sandbox-tab" role="tab" id="sb-tab-scoring" aria-selected="true" tabindex="0" data-sb="scoring">1. Pointage clavier</button>
+          <button type="button" class="sandbox-tab" role="tab" id="sb-tab-sheet100" aria-selected="false" tabindex="-1" data-sb="sheet100">2. Feuille de 100 &amp; Contrôle</button>
+          <button type="button" class="sandbox-tab" role="tab" id="sb-tab-lapbylap" aria-selected="false" tabindex="-1" data-sb="lapbylap">3. Tour par tour</button>
+          <button type="button" class="sandbox-tab" role="tab" id="sb-tab-grid" aria-selected="false" tabindex="-1" data-sb="grid">4. Grilles Morel vs Équitable</button>
+          <button type="button" class="sandbox-tab" role="tab" id="sb-tab-results" aria-selected="false" tabindex="-1" data-sb="results">5. Résultats FISLY, Jury &amp; Exports</button>
+        </div>
+
+        <!-- SUB-TAB 1: SCORING COCKPIT -->
+        <div role="tabpanel" id="sb-panel-scoring" aria-labelledby="sb-tab-scoring">
+          <div class="sandbox-panel-inner">
+            <div class="cockpit-bar">
+              <div class="cockpit-group">
+                <label for="sb-race-select" style="font-size:12.5px;font-weight:700;color:var(--ink-700);">Manche :</label>
+                <select id="sb-race-select" class="ctrl"></select>
+                <button type="button" class="btn btn-primary btn-sm" id="sb-new-race-btn">+ Nouvelle manche</button>
+                <button type="button" class="btn btn-coral btn-sm" id="sb-finish-race-btn">Fin de manche</button>
+              </div>
+              <div class="cockpit-group">
+                <div class="chrono-box">
+                  <span id="sb-chrono-display">00:00</span>
+                  <button type="button" class="chrono-btn" id="sb-chrono-toggle">Start</button>
+                  <button type="button" class="chrono-btn" id="sb-chrono-reset">0</button>
+                </div>
+                <button type="button" class="btn btn-sm" id="sb-sound-btn">Bip : ON</button>
+                <button type="button" class="btn btn-amber btn-sm" id="sb-sim10-btn">Simuler +10</button>
+              </div>
+            </div>
+
+            <div id="sb-warning-box" class="callout tbd" hidden></div>
+            <div id="sb-unknown-box" class="callout warn" hidden></div>
+
+            <div class="cockpit-grid">
+              <!-- Left: Fast Keyboard Input + Rising Log -->
+              <div class="card" style="padding:0;overflow:hidden;">
+                <div style="padding:14px;background:var(--sand-50);border-bottom:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--ink-500);">
+                    <span>Passage n° <strong class="mono" style="font-size:15px;color:var(--navy-900);" id="sb-next-passage">1</strong></span>
+                    <label style="display:inline-flex;align-items:center;gap:6px;">
+                      <span>Lettre par défaut :</span>
+                      <input type="text" id="sb-default-letter" value="F" maxlength="2" class="ctrl mono" style="width:44px;text-align:center;font-weight:800;text-transform:uppercase;" />
+                    </label>
+                  </div>
+                  <form id="sb-score-form" style="display:flex;gap:8px;margin-bottom:8px;">
+                    <input type="text" id="sb-sail-input" class="sail-input" placeholder="Ex: 307 (→ F307) ou B42" autocomplete="off" />
+                    <button type="submit" class="btn btn-primary">Valider</button>
+                    <button type="button" class="btn" id="sb-undo-btn" title="Annuler le dernier passage (Ctrl+Z)">Annuler</button>
+                  </form>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                    <span style="font-size:11.5px;color:var(--ink-500);font-weight:600;">Lettres rapides :</span>
+                    <button type="button" class="quick-letter-btn" data-letter="B">B</button>
+                    <button type="button" class="quick-letter-btn" data-letter="G">G</button>
+                    <button type="button" class="quick-letter-btn" data-letter="K">K</button>
+                    <button type="button" class="quick-letter-btn" data-letter="H">H</button>
+                    <button type="button" class="quick-letter-btn" data-letter="F">F</button>
+                    <span style="margin-left:auto;font-size:11.5px;color:var(--ink-500);">Astuce : tapez <code>999</code> pour tester un char non inscrit</span>
+                  </div>
+                </div>
+                <div class="passage-list" id="sb-passage-list"></div>
+              </div>
+
+              <!-- Right: Live Race Standings + Clickable +1 Tour -->
+              <div class="card" style="padding:0;overflow:hidden;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--blue-50);border-bottom:1px solid var(--border);">
+                  <strong style="font-size:14px;color:var(--navy-900);" id="sb-race-standings-title">Classement temps réel — Manche 3</strong>
+                  <span style="font-size:12px;color:var(--ink-500);">Clic rapide « +1 Tour » actif</span>
+                </div>
+                <div class="table-wrap" style="border:none;border-radius:0;max-block-size:440px;" tabindex="0" role="region" aria-label="Classement temps réel de la manche">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Pl.</th>
+                        <th>N°</th>
+                        <th>Pilote</th>
+                        <th>Classe</th>
+                        <th class="center">Tours</th>
+                        <th class="center">Pts</th>
+                        <th class="num">Pointage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sb-race-standings-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: SHEET 100 -->
+        <div role="tabpanel" id="sb-panel-sheet100" aria-labelledby="sb-tab-sheet100" hidden="until-found">
+          <div class="sandbox-panel-inner">
+            <div class="cockpit-bar">
+              <div class="cockpit-group">
+                <label for="s100-race-select" style="font-size:12.5px;font-weight:700;">Manche :</label>
+                <select id="s100-race-select" class="ctrl"></select>
+                <input type="text" id="s100-search" class="ctrl mono" placeholder="Surligner voile..." style="width:150px;text-transform:uppercase;" />
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;">
+                  <input type="checkbox" id="s100-hl-leader" checked /> Surligner 1er (<span id="s100-leader-label" class="mono">—</span>)
+                </label>
+              </div>
+              <div class="cockpit-group">
+                <button type="button" class="btn btn-sm" id="s100-inject-anomaly-btn" title="Ajoute un double passage après l'arrivée du 1er pour démontrer l'alerte">Injecter anomalie test</button>
+                <button type="button" class="btn btn-amber btn-sm" id="s100-check-btn">Contrôle de l'arrivée</button>
+              </div>
+            </div>
+
+            <div id="s100-anomaly-result" hidden></div>
+
+            <div id="s100-editor" class="cockpit-bar" style="background:var(--blue-50);border-color:var(--blue-500);" hidden>
+              <div class="cockpit-group">
+                <strong id="s100-editor-label" style="font-size:13px;color:var(--navy-900);">Case #1 :</strong>
+                <input type="text" id="s100-editor-input" class="ctrl mono" style="width:110px;font-weight:800;text-transform:uppercase;" />
+                <button type="button" class="btn btn-primary btn-sm" id="s100-replace-btn">Remplacer</button>
+                <button type="button" class="btn btn-green btn-sm" id="s100-insert-btn">Insérer au-dessus</button>
+                <button type="button" class="btn btn-coral btn-sm" id="s100-delete-btn">Supprimer case</button>
+                <button type="button" class="btn btn-sm" id="s100-dsq-btn" style="color:var(--coral-700);border-color:var(--coral-600);">DSQ manche</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="s100-close-editor-btn">Fermer</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--ink-500);">
+              <span id="s100-page-info">Feuille 1 / 1 (Passages 1 à 100)</span>
+              <div class="cockpit-group">
+                <button type="button" class="btn btn-sm" id="s100-prev-btn">← Préc.</button>
+                <button type="button" class="btn btn-sm" id="s100-next-btn">Suiv. →</button>
+              </div>
+            </div>
+
+            <div class="sheet100-grid" id="s100-grid"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: LAP BY LAP -->
+        <div role="tabpanel" id="sb-panel-lapbylap" aria-labelledby="sb-tab-lapbylap" hidden="until-found">
+          <div class="sandbox-panel-inner">
+            <div class="cockpit-bar">
+              <div class="cockpit-group">
+                <label for="lbl-race-select" style="font-size:12.5px;font-weight:700;">Manche :</label>
+                <select id="lbl-race-select" class="ctrl"></select>
+                <input type="text" id="lbl-focus-input" class="ctrl mono" placeholder="Suivre voile (ex: F307)" style="width:170px;text-transform:uppercase;" />
+                <button type="button" class="btn btn-sm" id="lbl-clear-btn">Effacer</button>
+              </div>
+              <span style="font-size:12.5px;color:var(--ink-500);">Cliquez sur une cellule pour suivre le char • Sauts ≥ 6 places signalés en orange</span>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Matrice Tour par tour">
+              <table>
+                <thead id="lbl-thead"></thead>
+                <tbody id="lbl-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: STARTING GRIDS -->
+        <div role="tabpanel" id="sb-panel-grid" aria-labelledby="sb-tab-grid" hidden="until-found">
+          <div class="sandbox-panel-inner">
+            <div class="grid-2" style="margin-bottom:16px;">
+              <div class="card card-sand">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <h3 style="margin:0;">1. Grille Morel Officielle</h3>
+                  <span class="badge badge-navy" id="grid-morel-badge">3 lignes — Grille 18</span>
+                </div>
+                <p>Algorithme exact de WindPointage : en dessous de 16 chars, 1 ligne (<code>N</code> places) ; dès 16 chars, multiple de 6 supérieur (ex. 16 → 18, 19 → 24, 74 → 78).</p>
+                <div class="cockpit-group" style="margin-top:12px;">
+                  <button type="button" class="btn btn-green btn-sm" id="grid-run-morel-btn">Tirer la Grille Morel (16 pilotes)</button>
+                </div>
+                <div id="grid-morel-output" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+              </div>
+
+              <div class="card" style="background:var(--blue-50);border-color:var(--blue-500);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <h3 style="margin:0;">2. Proposition V2 : Grille Équitable Multi-Manches</h3>
+                  <span class="badge badge-green" id="grid-fairness-badge">Équité : 100 %</span>
+                </div>
+                <p>Génère les 3 lignes pour chaque manche par <strong>rotation cyclique (L1 → L2 → L3) + effet miroir gauche/droite</strong> afin d'équilibrer les départs devant/derrière et au vent/sous le vent.</p>
+                <div class="cockpit-group" style="margin-top:12px;">
+                  <label style="font-size:12.5px;font-weight:600;">Manches :
+                    <input type="number" id="grid-race-count" class="ctrl" value="6" min="3" max="12" style="width:62px;" />
+                  </label>
+                  <button type="button" class="btn btn-primary btn-sm" id="grid-run-balanced-btn">Générer les grilles</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3" id="grid-balanced-output"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 5: RESULTS, PENALTIES & EXPORTS -->
+        <div role="tabpanel" id="sb-panel-results" aria-labelledby="sb-tab-results" hidden="until-found">
+          <div class="sandbox-panel-inner">
+            <div class="cockpit-bar">
+              <div class="cockpit-group">
+                <select id="res-rule-select" class="ctrl">
+                  <option value="fisly">Comptage : FISLY (0 &lt;4, 1 4-7, 2 ≥8)</option>
+                  <option value="mini4">Comptage : Mini 4 (1 retrait / 4 manches)</option>
+                  <option value="blokart">Comptage : Blokart (4, 10, 16…)</option>
+                </select>
+                <select id="res-class-select" class="ctrl">
+                  <option value="ALL">Scratch (Mini 4 &amp; Promo)</option>
+                  <option value="Mini 4">Classe : Mini 4</option>
+                  <option value="Promo">Classe : Promo</option>
+                </select>
+                <select id="res-cat-select" class="ctrl">
+                  <option value="ALL">Toutes catégories</option>
+                </select>
+                <button type="button" class="btn btn-sm" id="res-proclaim-btn">Mode Proclamer : OFF</button>
+              </div>
+              <div class="cockpit-group">
+                <button type="button" class="btn btn-sm" id="res-export-html-btn">Télécharger HTML</button>
+                <button type="button" class="btn btn-primary btn-sm" id="res-export-fed-btn">Export Fédéral JSON</button>
+              </div>
+            </div>
+
+            <div id="res-summary-note" class="callout" style="margin-top:0;"></div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Classement général provisoire" style="margin-bottom:20px;">
+              <table id="res-general-table">
+                <thead id="res-general-thead"></thead>
+                <tbody id="res-general-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="grid-2">
+              <!-- Jury Penalties -->
+              <div class="card">
+                <h3>Pénalités Jury (12 motifs FISLY)</h3>
+                <form id="pen-form" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+                  <select id="pen-pilot" class="ctrl" style="grid-column:1 / -1;"></select>
+                  <select id="pen-reason" class="ctrl" style="grid-column:1 / -1;"></select>
+                  <input type="number" id="pen-points" class="ctrl" min="1" max="50" value="2" />
+                  <button type="submit" class="btn btn-amber btn-sm">+ Appliquer pénalité</button>
+                </form>
+                <div id="pen-list" style="font-size:13px;"></div>
+              </div>
+
+              <!-- Team Standings -->
+              <div class="card">
+                <h3>Classement par équipes / Clubs (Top 3)</h3>
+                <p style="margin-bottom:10px;">Somme des 3 meilleurs pilotes par club (recalculé automatiquement à chaque manche ou pénalité).</p>
+                <div id="res-teams-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4 : APERÇU LIVE & TV -->
+    <!-- ========================================================= -->
+    <section id="sec-live" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Aperçu Diffusion Live Public &amp; Mode Écran Géant (TV)</h2>
+          <p>Cette prévisualisation lit en direct l'état du Bac à sable. Chaque passage saisi (ou simulé ici) met à jour le ticker et le classement sans rechargement.</p>
+        </div>
+        <div class="cockpit-group no-print">
+          <input type="text" id="live-fav-input" class="ctrl" placeholder="Suivre pilote / N° (ex: F307)" style="width:200px;" />
+          <button type="button" class="btn btn-amber btn-sm" id="live-sim1-btn">+1 passage simulé</button>
+          <button type="button" class="btn btn-primary btn-sm" id="live-tv-toggle">Activer Mode Écran Géant / TV</button>
+        </div>
+      </div>
+
+      <div class="live-stage" id="live-stage">
+        <div class="live-stage-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:17px;color:#FFFFFF;" id="live-race-title">Grand Prix International de Berck</strong>
+              <span style="display:inline-flex;align-items:center;background:rgba(16,185,129,0.2);color:#34D399;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;">
+                <span class="live-dot"></span>EN DIRECT
+              </span>
+            </div>
+            <div style="font-size:12px;color:#94A3B8;margin-top:2px;" id="live-meta-sub">Eole Club Berck • Berck-sur-Mer • <code>/live/grand-prix-berck-2026</code></div>
+          </div>
+          <div style="font-size:12px;color:#94A3B8;" class="mono" id="live-sync-time">MAJ temps réel</div>
+        </div>
+
+        <div class="live-grid">
+          <div class="live-panel">
+            <div class="live-panel-head" id="live-ticker-head">Derniers passages pointés</div>
+            <div id="live-ticker-list" style="max-height:420px;overflow-y:auto;"></div>
+          </div>
+          <div class="live-panel">
+            <div class="live-panel-head" style="color:#34D399;" id="live-standings-head">Classement instantané</div>
+            <div class="table-wrap" style="border:none;border-radius:0;background:transparent;max-block-size:420px;" tabindex="0" role="region" aria-label="Classement Live de la manche">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pl.</th>
+                    <th>N°</th>
+                    <th>Pilote</th>
+                    <th>Club</th>
+                    <th class="center">Tours</th>
+                  </tr>
+                </thead>
+                <tbody id="live-standings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:18px;">
+        <strong>Comment fonctionne la synchro dans WindPointage V2 :</strong>
+        Sur un même poste ou en double écran (PC pointage + écran club), l'API navigateur <code>BroadcastChannel</code> pousse chaque passage avec une latence quasi nulle. Pour les smartphones du public et le portail <code>/live</code>, l'application pousse les données vers l'API <code>/api/live/[slug]</code> toutes les 3 secondes dès que la connexion réseau est disponible, sans jamais bloquer le pointage en cas de coupure 4G.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5 : ARCHITECTURE & FLUX FÉDÉRAL -->
+    <!-- ========================================================= -->
+    <section id="sec-architecture" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Architecture technique &amp; Flux de remontée fédérale</h2>
+          <p>État vérifié du prototype <code>windpointage-v2</code> et architecture cible pour un déploiement multi-clubs FFCV.</p>
+        </div>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-box">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Couche 1 • Plage (Hors-ligne)</span>
+          <h3>Poste Pointage Navigateur</h3>
+          <p>Interface Next.js 16 / React 19 / TypeScript. Validation des structures par <strong>Zod</strong>. Persistance immédiate dans <code>localStorage</code> + sauvegarde manuelle en fichier unique <code>.windpointage.json</code>.</p>
+          <ul class="clean-list">
+            <li>Zéro dépendance réseau pendant la manche</li>
+            <li>Import <code>.xlsx/.ods/.csv</code> (SheetJS) &amp; collage 6 colonnes</li>
+            <li>Moteur pur testé (12 tests Vitest)</li>
+          </ul>
+        </div>
+        <div class="arch-box live-box">
+          <span class="badge badge-green" style="margin-bottom:8px;">Couche 2 • Diffusion temps réel</span>
+          <h3>Portail Live Clubs &amp; Écran TV</h3>
+          <p>Remplace <code>exchange.wpe</code>. Synchro instantanée en local par <code>BroadcastChannel</code> et diffusion distante par API REST <code>/api/live/[slug]</code>.</p>
+          <ul class="clean-list">
+            <li>Prototype actuel : persistance JSON serveur <code>.data/</code></li>
+            <li>Cible FFCV : instance hébergée + base PostgreSQL + comptes clubs</li>
+          </ul>
+        </div>
+        <div class="arch-box fed-box">
+          <span class="badge badge-coral" style="margin-bottom:8px;">Couche 3 • FFCV / FISLY</span>
+          <h3>Remontée &amp; Classements Nationaux</h3>
+          <p>Export standardisé prêt pour l'intégration automatique dans les classements fédéraux sans ressaisie Excel manuelle.</p>
+          <ul class="clean-list">
+            <li>Contrat JSON <code>windpointage-federal-1.0</code></li>
+            <li>Exports Excel (Général, Manche, Équipes) et HTML imprimable</li>
+            <li>Identifiants <code>clubCode</code>, <code>fislyId</code>, <code>federationLevel</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Contrat d'export fédéral actuel (<code>windpointage-federal-1.0</code>)</h3>
+          <p style="margin-bottom:10px;">Structure exacte produite par <code>exportFederalPackageJson()</code> dans <code>src/lib/export/exporters.ts</code> :</p>
+          <pre class="code-block">{
+  "schemaVersion": "windpointage-federal-1.0",
+  "exportedAt": "2026-05-16T16:40:00.000Z",
+  "competition": {
+    "id": "comp-demo-berck-2026",
+    "date": "2026-05-16",
+    "city": "Berck-sur-Mer",
+    "clubOrganizer": "Eole Club Berck",
+    "clubCode": "FFCV-62-ECB",
+    "federationLevel": "international",
+    "raceName": "Grand Prix International de Berck"
+  },
+  "groupName": "Mini 4 &amp; Promo",
+  "standings": [
+    {
+      "rank": 1,
+      "sailNumber": "F307",
+      "fislyId": "FRA-307",
+      "lastName": "LAMBERT",
+      "firstName": "Lucas",
+      "className": "Mini 4",
+      "category": "Senior",
+      "club": "Blériot Club Le Touquet",
+      "totalPoints": 4,
+      "penaltyPoints": 0,
+      "races": [
+        { "raceId": "race-1", "raceNumber": 1, "points": 0, "status": "OK", "discarded": false }
+      ]
+    }
+  ]
+}</pre>
+        </div>
+
+        <div class="card">
+          <h3>Couverture de vérification du moteur métier</h3>
+          <p>Le cœur algorithmique (<code>src/lib/domain/</code>) est découplé de l'interface graphique et couvert par <code>engine.test.ts</code> (<strong>12/12 tests passants</strong>) :</p>
+          <ul class="clean-list" style="margin-bottom:14px;">
+            <li><strong>Règles de retraits :</strong> FISLY (0 / 1 / 2), Mini 4 (1 toutes les 4 manches), Blokart (4, 10, 16…).</li>
+            <li><strong>Barème de manche :</strong> 1er = 0 pt, 2e = 2 pts, 3e = 3 pts, NP/DSQ = N + 1.</li>
+            <li><strong>Contrôle de l'arrivée :</strong> détection d'un char pointé ≥ 2 fois après l'arrivée du leader.</li>
+            <li><strong>Tour par tour :</strong> construction de la matrice et détection des variations ≥ 6 places.</li>
+            <li><strong>Départage général :</strong> tri des manches conservées, puis comparaison en remontant depuis la dernière manche.</li>
+            <li><strong>Classement par équipes :</strong> agrégation Top 3 par club.</li>
+            <li><strong>Grilles de départ :</strong> Grille Morel (seuils 12, 15, 16→18, 19→24, 54, 74→78) et Grille Équitable (équité ≥ 95 % / 100 % sur 6 manches).</li>
+            <li><strong>Imports :</strong> collage 6 colonnes tabulé et extraction métadonnées <code>.wpf</code>.</li>
+          </ul>
+          <div class="callout ok" style="margin:0;">
+            <strong>Portabilité :</strong> le moteur métier étant en TypeScript pur sans dépendance serveur, il est directement réutilisable dans une PWA hors-ligne, une app desktop (Tauri/Electron) ou un portail web FFCV.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 6 : ARBITRAGES & FEUILLE DE ROUTE -->
+    <!-- ========================================================= -->
+    <section id="sec-roadmap" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Arbitrages fédéraux &amp; Feuille de route proposée</h2>
+          <p>Points de décision identifiés pour passer du prototype actuel à un outil officiel FFCV utilisable par tous les clubs.</p>
+        </div>
+        <a class="btn btn-primary btn-sm no-print" href="https://github.com/charavoileeks44-glitch/ffcv-windpointage-v2/issues" target="_blank" rel="noopener">Voir tous les tickets GitHub ↗</a>
+      </div>
+
+      <div class="grid-2" id="roadmap-cards" style="margin-bottom:24px;"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Feuille de route en 4 jalons</h2>
+          <p>Progression incrémentale sécurisée par des tests terrain en double pointage avant bascule complète.</p>
+        </div>
+      </div>
+      <div class="timeline" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+        <div class="step-card">
+          <div class="step-num">0</div>
+          <h4>Prototype testable (Actuel)</h4>
+          <p>9 modules métier, moteur FISLY testé, portail Live local, présent mini-site de consultation fédérale.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Double pointage terrain</h4>
+          <p>Test sur 2 à 3 régates pilotes en parallèle de WindPointage v3 pour valider ergonomie plage et conformité résultats.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Socle FFCV &amp; Live Cloud</h4>
+          <p>Hébergement fédéral du Live, authentification clubs, format JSON/Excel FFCV figé, packaging PWA hors-ligne.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Déploiement national</h4>
+          <p>Liaison Extranet licenciés FFCV, formation pointeurs/directeurs de course, support optionnel chronométrage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 7 : GUIDE POINTEURS & LIVRABLES -->
+    <!-- ========================================================= -->
+    <section id="sec-docs" class="page-section" hidden>
+      <div class="section-head">
+        <div>
+          <h2>Guide de transition pour les pointeurs WindPointage</h2>
+          <p>Correspondance directe entre les menus de WindPointage v3 et les écrans de WindPointage V2 (extrait de <code>TutorialsTab.tsx</code>).</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 1</span>
+          <h3>Créer ou importer la compétition</h3>
+          <p><strong>Ancien WindPointage :</strong> Menu « Fichier compétition » (<code>.wpf</code>).</p>
+          <p><strong>WindPointage V2 :</strong> Onglet Compétition — renseigner club, date, niveau (Club / Régional / National / FISLY). Ouverture <code>.wpf</code> / <code>.json</code> et sauvegarde en 1 clic.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 2</span>
+          <h3>Importer la liste des inscrits</h3>
+          <p><strong>Ancien WindPointage :</strong> Menu « Inscriptions » → Coller 6 colonnes.</p>
+          <p><strong>WindPointage V2 :</strong> Collage 6 colonnes conservé à l'identique + import <code>.xlsx/.ods/.csv</code> + fusion de doublons (<code>F21 → F211</code>).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 3</span>
+          <h3>Grouper les classes &amp; tirer les départs</h3>
+          <p><strong>Ancien WindPointage :</strong> « Grouper les classes » + Grille Morel.</p>
+          <p><strong>WindPointage V2 :</strong> Grille Morel officielle conservée + Grille Équitable Multi-Manches calculant directement les 3 lignes.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 4</span>
+          <h3>Pointer sur la plage (100 % clavier)</h3>
+          <p><strong>Ancien WindPointage :</strong> Pavé numérique + lettre par défaut + <code>Ctrl+Z</code>.</p>
+          <p><strong>WindPointage V2 :</strong> Lettre par défaut <code>F</code> → taper <code>307</code> + <span class="kbd">Entrée</span> = <code>F307</code>, <span class="kbd">Ctrl+Z</span> pour annuler, alerte bip &lt; 8 s, hors-ligne automatique.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 5</span>
+          <h3>Contrôler &amp; corriger</h3>
+          <p><strong>Ancien WindPointage :</strong> Feuilles de 100 + Tour par tour.</p>
+          <p><strong>WindPointage V2 :</strong> Grille 4×25 + Contrôle de l'arrivée + alerte orange sur les sauts ≥ 6 places en Tour par tour.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-navy" style="margin-bottom:8px;">Étape 6</span>
+          <h3>Publier en Live &amp; remonter à la FFCV</h3>
+          <p><strong>Ancien WindPointage :</strong> Fichier réseau <code>exchange.wpe</code> + Export Excel.</p>
+          <p><strong>WindPointage V2 :</strong> URL publique <code>/live/[slug]</code> (Mode TV inclus) + exports Excel, HTML, Mode Proclamer et Package Fédéral JSON.</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Inventaire des livrables &amp; ressources</h2>
+          <p>Éléments actuellement disponibles dans le dossier de travail du projet.</p>
+        </div>
+      </div>
+      <div class="table-wrap auto-height" tabindex="0" role="region" aria-label="Inventaire des livrables">
+        <table>
+          <thead>
+            <tr>
+              <th>Livrable</th>
+              <th>Nature</th>
+              <th>Contenu / Rôle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mini-site GitHub Pages (présent portail)</strong></td>
+              <td><span class="badge badge-green">En ligne</span></td>
+              <td>Présentation fédérale, comparatif v3 → V2, bac à sable interactif complet et suivi des 6 arbitrages.</td>
+            </tr>
+            <tr>
+              <td><strong>Application <code>windpointage-v2</code></strong></td>
+              <td><span class="badge badge-navy">Prototype Next.js</span></td>
+              <td>Code source TypeScript/React complet (9 onglets + routes <code>/live</code> + API locale + 12 tests Vitest).</td>
+            </tr>
+            <tr>
+              <td><strong>Notices WindPointage v3 (FR &amp; EN)</strong></td>
+              <td><span class="badge badge-slate">Référence</span></td>
+              <td>Manuels d'origine ayant servi de spécification métier (barèmes, grilles Morel, motifs FISLY, feuilles de 100).</td>
+            </tr>
+            <tr>
+              <td><strong>Suivi des arbitrages</strong></td>
+              <td><span class="badge badge-amber">GitHub Issues</span></td>
+              <td>Espace d'échanges dédié pour consigner les décisions FFCV / Commission Sportive sur les 6 points ouverts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>FFCV — WindPointage V2</strong> • Mini-site de consultation et démonstration fédérale (autonome, sans serveur)</span>
+    <span>Référence : WindPointage v3.1.1.3 → Prototype <code>windpointage-v2</code> • <a href="https://github.com/charavoileeks44-glitch/ffcv-windpointage-v2" target="_blank" rel="noopener" style="color:var(--blue-600);">Dépôt GitHub</a></span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var REPO_ISSUES_URL = "https://github.com/charavoileeks44-glitch/ffcv-windpointage-v2/issues/new";
+
+      /* =========================================================
+       * 1. UTILITIES & DOMAIN CONSTANTS
+       * ========================================================= */
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeSailNumber(sail) {
+        return String(sail || "").trim().toUpperCase().replace(/\s+/g, "");
+      }
+
+      function playBeep(freq, durationMs) {
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          var ctx = new AudioCtx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.frequency.value = freq || 880;
+          gain.gain.value = 0.07;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(function () {
+            osc.stop();
+            ctx.close();
+          }, durationMs || 65);
+        } catch (e) {
+          // Audio blocked by browser policy
+        }
+      }
+
+      var OFFICIAL_FISLY_PENALTY_REASONS = [
+        { code: "ReglesCroisFF", labelFr: "Non respect règles de croisement face à face" },
+        { code: "ReglesPrio", labelFr: "Non respect règles de priorité" },
+        { code: "ReglesDepass", labelFr: "Non respect règles de dépassement" },
+        { code: "RenverseMarq", labelFr: "Renversement marques de parcours" },
+        { code: "DepassZO", labelFr: "Dépassement à l'intérieur de la zone orange" },
+        { code: "FranchissZO", labelFr: "Franchissement ligne zone orange" },
+        { code: "FranchissZOBouee", labelFr: "Franchissement ligne orange avant la bouée" },
+        { code: "RenverseBouee", labelFr: "Renversement bouée" },
+        { code: "PrioLinDep", labelFr: "Priorité sur ligne de départ" },
+        { code: "PousseCharSys", labelFr: "Poussée du char systématique" },
+        { code: "PousseCharFace", labelFr: "Poussée du char face au vent" },
+        { code: "Autres", labelFr: "Autres" }
+      ];
+
+      var ARBITRAGES = [
+        {
+          id: "A1",
+          title: "Hébergement & infrastructure du flux Live",
+          question: "La FFCV souhaite-t-elle héberger une instance mutualisée pour le portail Live multi-clubs (avec comptes clubs), ou laisser chaque club en mode local/autonome ?",
+          owner: "FFCV / Direction technique",
+          status: "À trancher",
+          options: "Option 1 : Instance mutualisée FFCV (recommandée pour un portail national) • Option 2 : Mode local/club seul."
+        },
+        {
+          id: "A2",
+          title: "Validation du contrat d'export fédéral",
+          question: "Le schéma JSON windpointage-federal-1.0 (complété par Excel) couvre-t-il tous les champs requis pour alimenter les classements nationaux FFCV et FISLY ?",
+          owner: "Commission Sportive",
+          status: "À trancher",
+          options: "Valider les champs obligatoires : n° licence FFCV, code club, FISLY ID, catégorie jeune/vétéran, manches retirées."
+        },
+        {
+          id: "A3",
+          title: "Statut de la Grille Équitable Multi-Manches",
+          question: "Conserver la Grille Équitable comme outil optionnel en complément de la Grille Morel officielle, ou étudier son intégration réglementaire ?",
+          owner: "Commission Sportive / Arbitrage",
+          status: "À trancher",
+          options: "La Grille Morel reste active par défaut ; la Grille Équitable propose une rotation 3 lignes + miroir sans grille papier."
+        },
+        {
+          id: "A4",
+          title: "Reprise des anciens fichiers binaires .wpf",
+          question: "Faut-il investir dans la rétro-ingénierie complète du format .NET BinaryFormatter (.wpf), ou acter une migration via export Excel/TXT depuis WindPointage v3 ?",
+          owner: "FFCV / Clubs pilotes",
+          status: "À trancher",
+          options: "L'import .wpf actuel est best-effort (métadonnées + chaînes lisibles). L'import Excel/6 colonnes est déjà 100 % fiable."
+        },
+        {
+          id: "A5",
+          title: "Connexion à l'Extranet licenciés FFCV",
+          question: "Prévoir un import ou une API de synchronisation des licenciés (vérification licence valide, club, catégorie d'âge) dès le jalon 3 ?",
+          owner: "FFCV / SI",
+          status: "À étudier",
+          options: "Réduirait fortement les erreurs de saisie lors des inscriptions et sécuriserait la remontée des résultats."
+        },
+        {
+          id: "A6",
+          title: "Interfaçage transpondeurs / chronométrage",
+          question: "Le champ transponderId est prévu dans le modèle. Faut-il prioriser le 100 % manuel plage ou cadrer un connecteur RFID pour les grands championnats ?",
+          owner: "Commission Sportive",
+          status: "À étudier",
+          options: "Priorité V1 : fiabilité absolue du pointage manuel ; connecteur transpondeur en extension optionnelle."
+        }
+      ];
+
+      /* =========================================================
+       * 2. EXACT PORT OF scoring.ts & starting-grid.ts
+       * ========================================================= */
+      function getDiscardCount(validRacesCount, rule) {
+        if (validRacesCount < 4) return 0;
+        if (rule === "mini4") return Math.floor(validRacesCount / 4);
+        if (rule === "blokart") return 1 + Math.floor((validRacesCount - 4) / 6);
+        return validRacesCount < 8 ? 1 : 2;
+      }
+
+      function rankToFislyPoints(rank) {
+        return rank === 1 ? 0 : rank;
+      }
+
+      function computeRaceStandings(race, allCompetitors, options) {
+        options = options || {};
+        var eligible = allCompetitors.filter(function (c) {
+          if (options.className && c.className !== options.className) return false;
+          if (options.category && c.category !== options.category) return false;
+          return true;
+        });
+
+        var dsqSet = {};
+        (race.disqualifiedSailNumbers || []).forEach(function (s) { dsqSet[normalizeSailNumber(s)] = true; });
+        (options.disqualifiedAllRaces || []).forEach(function (s) { dsqSet[normalizeSailNumber(s)] = true; });
+
+        var penaltyScore = eligible.length + 1;
+        var lapCount = {};
+        var lastIndex = {};
+
+        race.passages.forEach(function (p, idx) {
+          var sail = normalizeSailNumber(p.sailNumber);
+          if (dsqSet[sail]) return;
+          lapCount[sail] = (lapCount[sail] || 0) + 1;
+          lastIndex[sail] = idx;
+        });
+
+        var finished = [];
+        var nonFinished = [];
+
+        eligible.forEach(function (comp) {
+          var sail = normalizeSailNumber(comp.sailNumber);
+          if (dsqSet[sail]) {
+            nonFinished.push({ competitor: comp, status: "DSQ" });
+            return;
+          }
+          var laps = lapCount[sail] || 0;
+          if (laps > 0) {
+            finished.push({
+              competitor: comp,
+              laps: laps,
+              lastIdx: typeof lastIndex[sail] === "number" ? lastIndex[sail] : Number.MAX_SAFE_INTEGER
+            });
+          } else {
+            nonFinished.push({ competitor: comp, status: "NP" });
+          }
+        });
+
+        finished.sort(function (a, b) {
+          if (b.laps !== a.laps) return b.laps - a.laps;
+          return a.lastIdx - b.lastIdx;
+        });
+
+        var rows = finished.map(function (item, idx) {
+          var rank = idx + 1;
+          return {
+            rank: rank,
+            competitor: item.competitor,
+            laps: item.laps,
+            lastPassageIndex: item.lastIdx,
+            points: rankToFislyPoints(rank),
+            status: "OK"
+          };
+        });
+
+        var baseNonFinishRank = rows.length + 1;
+        nonFinished.sort(function (a, b) {
+          return a.competitor.lastName.localeCompare(b.competitor.lastName, "fr");
+        });
+        nonFinished.forEach(function (item) {
+          rows.push({
+            rank: baseNonFinishRank,
+            competitor: item.competitor,
+            laps: 0,
+            lastPassageIndex: -1,
+            points: penaltyScore,
+            status: item.status
+          });
+        });
+
+        return rows;
+      }
+
+      function detectFinishAnomalies(race, eligibleCompetitors) {
+        var standings = computeRaceStandings(race, eligibleCompetitors);
+        var leader = standings.find(function (r) { return r.status === "OK"; });
+        if (!leader || leader.lastPassageIndex < 0) return [];
+
+        var leaderFinishIdx = leader.lastPassageIndex;
+        var leaderSail = normalizeSailNumber(leader.competitor.sailNumber);
+        var afterLeader = {};
+
+        race.passages.forEach(function (p, idx) {
+          if (idx <= leaderFinishIdx) return;
+          var sail = normalizeSailNumber(p.sailNumber);
+          if (sail === leaderSail) return;
+          if (!afterLeader[sail]) afterLeader[sail] = [];
+          afterLeader[sail].push(idx + 1);
+        });
+
+        var anomalies = [];
+        Object.keys(afterLeader).forEach(function (sailNumber) {
+          var indices = afterLeader[sailNumber];
+          if (indices.length > 1) {
+            anomalies.push({
+              sailNumber: sailNumber,
+              passageIndices: indices,
+              message: "Le char " + sailNumber + " est pointé " + indices.length + " fois après l'arrivée du premier (passages n° " + indices.join(", ") + ")."
+            });
+          }
+        });
+        return anomalies;
+      }
+
+      function buildLapByLapMatrix(race, eligibleCompetitors) {
+        var eligibleSails = {};
+        eligibleCompetitors.forEach(function (c) { eligibleSails[normalizeSailNumber(c.sailNumber)] = true; });
+        var dsqSet = {};
+        (race.disqualifiedSailNumbers || []).forEach(function (s) { dsqSet[normalizeSailNumber(s)] = true; });
+
+        var perSailLapCount = {};
+        var lapOrders = {};
+        var maxLaps = 0;
+
+        race.passages.forEach(function (p) {
+          var sail = normalizeSailNumber(p.sailNumber);
+          if (!eligibleSails[sail] || dsqSet[sail]) return;
+          var lap = (perSailLapCount[sail] || 0) + 1;
+          perSailLapCount[sail] = lap;
+          if (lap > maxLaps) maxLaps = lap;
+          if (!lapOrders[lap]) lapOrders[lap] = [];
+          lapOrders[lap].push(sail);
+        });
+
+        var prevRank = {};
+        var laps = [];
+        for (var lap = 1; lap <= maxLaps; lap++) {
+          var order = lapOrders[lap] || [];
+          var cells = order.map(function (sailNumber, idx) {
+            var rank = idx + 1;
+            var prev = prevRank[sailNumber];
+            var rankDelta = prev !== undefined ? prev - rank : 0;
+            var suspicious = prev !== undefined && Math.abs(rankDelta) >= 6;
+            prevRank[sailNumber] = rank;
+            return { sailNumber: sailNumber, lap: lap, rank: rank, rankDelta: rankDelta, suspicious: suspicious };
+          });
+          laps.push(cells);
+        }
+        return { maxLaps: maxLaps, laps: laps };
+      }
+
+      function computeGeneralStandings(comp, options) {
+        options = options || {};
+        var eligible = comp.competitors.filter(function (c) {
+          if (options.className && c.className !== options.className) return false;
+          if (options.category && c.category !== options.category) return false;
+          return true;
+        });
+
+        var races = comp.races.slice().sort(function (a, b) { return a.raceNumber - b.raceNumber; });
+        var rule = options.scoringRuleOverride || "fisly";
+        var discardCount = getDiscardCount(races.length, rule);
+
+        var perRaceMaps = races.map(function (race) {
+          var rows = computeRaceStandings(race, eligible, {
+            className: options.className,
+            category: options.category,
+            disqualifiedAllRaces: comp.disqualifiedAllRaces
+          });
+          var map = {};
+          rows.forEach(function (r) { map[r.competitor.id] = r; });
+          return { race: race, map: map };
+        });
+
+        var penaltyByCompetitor = {};
+        comp.penalties.forEach(function (pen) {
+          penaltyByCompetitor[pen.competitorId] = (penaltyByCompetitor[pen.competitorId] || 0) + pen.points;
+        });
+
+        var rows = eligible.map(function (competitor) {
+          var raceScores = perRaceMaps.map(function (entry) {
+            var found = entry.map[competitor.id];
+            return {
+              raceId: entry.race.id,
+              raceNumber: entry.race.raceNumber,
+              points: found ? found.points : eligible.length + 1,
+              status: found ? found.status : "NP",
+              discarded: false
+            };
+          });
+
+          if (discardCount > 0 && raceScores.length > 0) {
+            var indexed = raceScores.map(function (s, idx) { return { idx: idx, points: s.points }; });
+            indexed.sort(function (a, b) { return (b.points - a.points) || (b.idx - a.idx); });
+            for (var i = 0; i < Math.min(discardCount, indexed.length); i++) {
+              raceScores[indexed[i].idx].discarded = true;
+            }
+          }
+
+          var penaltyPoints = penaltyByCompetitor[competitor.id] || 0;
+          var sumRaces = raceScores.reduce(function (acc, s) {
+            return acc + (s.discarded ? 0 : s.points);
+          }, 0);
+
+          return {
+            rank: 0,
+            competitor: competitor,
+            raceScores: raceScores,
+            penaltyPoints: penaltyPoints,
+            totalPoints: sumRaces + penaltyPoints
+          };
+        });
+
+        rows.sort(function (a, b) {
+          if (a.totalPoints !== b.totalPoints) return a.totalPoints - b.totalPoints;
+          var aKept = a.raceScores.filter(function (s) { return !s.discarded; }).map(function (s) { return s.points; }).sort(function (x, y) { return x - y; });
+          var bKept = b.raceScores.filter(function (s) { return !s.discarded; }).map(function (s) { return s.points; }).sort(function (x, y) { return x - y; });
+          for (var i = 0; i < Math.min(aKept.length, bKept.length); i++) {
+            if (aKept[i] !== bKept[i]) return aKept[i] - bKept[i];
+          }
+          for (var j = a.raceScores.length - 1; j >= 0; j--) {
+            if (a.raceScores[j].points !== b.raceScores[j].points) {
+              return a.raceScores[j].points - b.raceScores[j].points;
+            }
+          }
+          return a.competitor.lastName.localeCompare(b.competitor.lastName, "fr");
+        });
+
+        rows.forEach(function (row, idx) { row.rank = idx + 1; });
+        return rows;
+      }
+
+      function computeTeamStandings(generalStandings, teamSize) {
+        teamSize = teamSize || 3;
+        var byClub = {};
+        generalStandings.forEach(function (row) {
+          var club = (row.competitor.club || "").trim();
+          if (!club) return;
+          if (!byClub[club]) byClub[club] = [];
+          byClub[club].push(row);
+        });
+
+        var teams = [];
+        Object.keys(byClub).forEach(function (club) {
+          var members = byClub[club];
+          if (members.length < teamSize) return;
+          var sorted = members.slice().sort(function (a, b) { return a.totalPoints - b.totalPoints; });
+          var top = sorted.slice(0, teamSize);
+          var totalPoints = top.reduce(function (sum, m) { return sum + m.totalPoints; }, 0);
+          teams.push({
+            rank: 0,
+            club: club,
+            totalPoints: totalPoints,
+            members: top.map(function (m) { return { competitor: m.competitor, points: m.totalPoints }; })
+          });
+        });
+
+        teams.sort(function (a, b) { return (a.totalPoints - b.totalPoints) || a.club.localeCompare(b.club, "fr"); });
+        teams.forEach(function (t, idx) { t.rank = idx + 1; });
+        return teams;
+      }
+
+      function createRng(seed) {
+        var state = seed !== undefined ? seed : Math.floor(Math.random() * 2147483647);
+        return function () {
+          state |= 0;
+          state = (state + 0x6d2b79f5) | 0;
+          var t = Math.imul(state ^ (state >>> 15), 1 | state);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function shuffle(items, rng) {
+        var copy = items.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(rng() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function computeMorelGridSize(competitorCount) {
+        if (competitorCount < 16) return competitorCount;
+        var rem = competitorCount % 6;
+        return rem === 0 ? competitorCount : competitorCount - rem + 6;
+      }
+
+      function generateMorelDraw(competitors, seed) {
+        var rng = createRng(seed);
+        var count = competitors.length;
+        var gridSize = computeMorelGridSize(count);
+        var mode = count < 16 ? "single-line" : "morel-3-lines";
+        var slots = [];
+        for (var i = 1; i <= gridSize; i++) slots.push(i);
+        slots = shuffle(slots, rng);
+
+        var assignments = {};
+        competitors.forEach(function (comp, idx) {
+          var slot = slots[idx];
+          assignments[comp.id] = mode === "single-line" ? String(slot) : slot + " / " + gridSize;
+        });
+        return { mode: mode, gridSize: gridSize, assignments: assignments };
+      }
+
+      function generateBalancedMultiHeatGrid(competitors, raceCount, linesCount, seed) {
+        linesCount = linesCount || 3;
+        var rng = createRng(seed);
+        var effectiveLines = competitors.length < 16 ? 1 : Math.max(1, linesCount);
+        var shuffled = shuffle(competitors, rng);
+        var n = shuffled.length;
+
+        var buckets = [];
+        for (var b = 0; b < effectiveLines; b++) buckets.push([]);
+        shuffled.forEach(function (pilot, idx) { buckets[idx % effectiveLines].push(pilot); });
+
+        var pilotRowStats = {};
+        competitors.forEach(function (c) {
+          pilotRowStats[c.id] = [];
+          for (var k = 0; k < effectiveLines; k++) pilotRowStats[c.id].push(0);
+        });
+
+        var races = [];
+        for (var r = 0; r < raceCount; r++) {
+          var rows = [];
+          for (var rowIdx = 0; rowIdx < effectiveLines; rowIdx++) {
+            var bucketIdx = (rowIdx + r) % effectiveLines;
+            var basePilots = buckets[bucketIdx];
+            var shift = basePilots.length > 0 ? (r * 2) % basePilots.length : 0;
+            var rotated = basePilots.slice(shift).concat(basePilots.slice(0, shift));
+            var finalOrder = r % 2 === 1 ? rotated.reverse() : rotated;
+
+            finalOrder.forEach(function (p) { pilotRowStats[p.id][rowIdx] += 1; });
+            rows.push({ rowNumber: rowIdx + 1, pilots: finalOrder });
+          }
+          races.push({ raceNumber: r + 1, rows: rows });
+        }
+
+        var maxSpread = 0;
+        Object.keys(pilotRowStats).forEach(function (cid) {
+          var counts = pilotRowStats[cid];
+          var min = Math.min.apply(null, counts);
+          var max = Math.max.apply(null, counts);
+          if (max - min > maxSpread) maxSpread = max - min;
+        });
+        var idealSpread = raceCount % effectiveLines === 0 ? 0 : 1;
+        var excessImbalance = Math.max(0, maxSpread - idealSpread);
+        var fairnessScore = n === 0 ? 100 : Math.max(0, Math.round(100 - excessImbalance * 25));
+
+        return { linesCount: effectiveLines, races: races, pilotRowStats: pilotRowStats, fairnessScore: fairnessScore };
+      }
+
+      /* =========================================================
+       * 3. DEMO DATASET (Exact match with demo-data.ts)
+       * ========================================================= */
+      function createDemoCompetition() {
+        var now = Date.now();
+        var competitors = [
+          { id: "c1", lastName: "LAMBERT", firstName: "Lucas", className: "Mini 4", category: "Senior", sailNumber: "F307", club: "Blériot Club Le Touquet", fislyId: "FRA-307", startPosition: "4 / 18" },
+          { id: "c2", lastName: "MOREL", firstName: "Camille", className: "Mini 4", category: "Senior", sailNumber: "F112", club: "Eole Club Berck", fislyId: "FRA-112", startPosition: "12 / 18" },
+          { id: "c3", lastName: "DELACROIX", firstName: "Hugo", className: "Mini 4", category: "Cadet", sailNumber: "F88", club: "Eole Club Berck", fislyId: "FRA-088", startPosition: "2 / 18" },
+          { id: "c4", lastName: "VERMEULEN", firstName: "Bram", className: "Mini 4", category: "Senior", sailNumber: "B42", club: "De Panne Sand Yacht", fislyId: "BEL-042", startPosition: "15 / 18" },
+          { id: "c5", lastName: "DUVAL", firstName: "Chloé", className: "Mini 4", category: "Minime", sailNumber: "F74", club: "Eole Club Berck", fislyId: "FRA-074", startPosition: "7 / 18" },
+          { id: "c6", lastName: "SCHMIDT", firstName: "Lukas", className: "Mini 4", category: "Senior", sailNumber: "G19", club: "St. Peter-Ording", fislyId: "GER-019", startPosition: "9 / 18" },
+          { id: "c7", lastName: "ROUSSEAU", firstName: "Antoine", className: "Mini 4", category: "Senior", sailNumber: "F53", club: "C.C.V.C.O. Boulogne", fislyId: "FRA-053", startPosition: "1 / 18" },
+          { id: "c8", lastName: "LEFEBVRE", firstName: "Manon", className: "Mini 4", category: "Cadet", sailNumber: "F61", club: "C.C.V.C.O. Boulogne", fislyId: "FRA-061", startPosition: "17 / 18" },
+          { id: "c9", lastName: "CARPENTIER", firstName: "Théo", className: "Mini 4", category: "Senior", sailNumber: "F94", club: "C.C.V.C.O. Boulogne", fislyId: "FRA-094", startPosition: "6 / 18" },
+          { id: "c10", lastName: "JONES", firstName: "Oliver", className: "Promo", category: "Senior", sailNumber: "K27", club: "Wirral Sand Yacht", fislyId: "GBR-027", startPosition: "11 / 18" },
+          { id: "c11", lastName: "FONTAINE", firstName: "Léa", className: "Promo", category: "Cadet", sailNumber: "F45", club: "Blériot Club Le Touquet", fislyId: "FRA-045", startPosition: "3 / 18" },
+          { id: "c12", lastName: "GARNIER", firstName: "Maxime", className: "Promo", category: "Senior", sailNumber: "F104", club: "Blériot Club Le Touquet", fislyId: "FRA-104", startPosition: "14 / 18" },
+          { id: "c13", lastName: "VAN DIJK", firstName: "Sander", className: "Promo", category: "Vétéran", sailNumber: "H15", club: "IJmuiden Strandzeilen", fislyId: "NED-015", startPosition: "8 / 18" },
+          { id: "c14", lastName: "MERCIER", firstName: "Paul", className: "Promo", category: "Senior", sailNumber: "F32", club: "Les Voiles du Marquenterre", fislyId: "FRA-032", startPosition: "5 / 18" },
+          { id: "c15", lastName: "BLANCHARD", firstName: "Emma", className: "Promo", category: "Minime", sailNumber: "F79", club: "Les Voiles du Marquenterre", fislyId: "FRA-079", startPosition: "16 / 18" },
+          { id: "c16", lastName: "RENARD", firstName: "Julien", className: "Promo", category: "Senior", sailNumber: "F21", club: "Les Voiles du Marquenterre", fislyId: "FRA-021", startPosition: "10 / 18" }
+        ];
+
+        function makePassages(lapOrders, baseTs) {
+          var passages = [];
+          var idx = 0;
+          lapOrders.forEach(function (lap, lapIdx) {
+            lap.forEach(function (sail, posIdx) {
+              passages.push({
+                id: "p-" + baseTs + "-" + (idx++),
+                sailNumber: sail,
+                timestamp: baseTs + lapIdx * 180000 + posIdx * 3500
+              });
+            });
+          });
+          return passages;
+        }
+
+        var r1 = ["F307", "B42", "F112", "F53", "K27", "F88", "G19", "F45", "F74", "F61", "F94", "F104", "H15", "F32", "F79", "F21"];
+        var r2 = ["B42", "F307", "F53", "F112", "F88", "K27", "F45", "G19", "F94", "F74", "H15", "F61", "F104", "F32", "F21", "F79"];
+        var r3 = ["F112", "F307", "K27", "B42", "F88", "F53", "F74", "F45", "G19", "F61", "F94", "F104", "F32", "H15", "F79", "F21"];
+        var r3Lap2 = ["F112", "F307", "K27", "B42", "F88", "F53", "F74", "F45", "G19", "F61", "F94", "F104", "F32", "H15", "F79", "F21"];
+
+        return {
+          id: "comp-demo-berck-2026",
+          slug: "grand-prix-berck-2026",
+          date: "2026-05-16",
+          city: "Berck-sur-Mer",
+          clubOrganizer: "Eole Club Berck",
+          clubCode: "FFCV-62-ECB",
+          federationLevel: "international",
+          raceName: "Grand Prix International de Berck",
+          groupName: "Mini 4 & Promo",
+          competitors: competitors,
+          races: [
+            { id: "race-1", raceNumber: 1, status: "finished", passages: makePassages([r1, r1, r1], now - 7000000), disqualifiedSailNumbers: [] },
+            { id: "race-2", raceNumber: 2, status: "finished", passages: makePassages([r2, r2, r2], now - 4600000), disqualifiedSailNumbers: [] },
+            { id: "race-3", raceNumber: 3, status: "in_progress", passages: makePassages([r3, r3Lap2, r3], now - 2200000), disqualifiedSailNumbers: [] }
+          ],
+          penalties: [
+            { id: "pen-1", competitorId: "c6", sailNumber: "G19", points: 2, reasonCode: "RenverseBouee", note: "Bouée au vent touchée au tour 2" }
+          ],
+          disqualifiedAllRaces: []
+        };
+      }
+
+      /* =========================================================
+       * 4. STATE
+       * ========================================================= */
+      var state = {
+        comp: createDemoCompetition(),
+        activeSection: "overview",
+        activeSbTab: "scoring",
+        selectedRaceId: "race-3",
+        s100RaceId: "race-3",
+        s100Page: 0,
+        s100SelectedIdx: null,
+        s100ShowAnomalies: false,
+        lblRaceId: "race-3",
+        lblFocusSail: "",
+        soundEnabled: true,
+        sunlightMode: false,
+        proclaimMode: false,
+        liveTvMode: false,
+        chronoRunning: false,
+        chronoSeconds: 0,
+        chronoTimer: null,
+        pendingUnknownSail: null,
+        lastBalancedGrid: null
+      };
+
+      /* =========================================================
+       * 5. NAVIGATION & ACCESSIBLE TABS
+       * ========================================================= */
+      function showSection(sectionId) {
+        state.activeSection = sectionId;
+        var buttons = document.querySelectorAll("#main-nav .nav-tab");
+        buttons.forEach(function (btn) {
+          var isCurrent = btn.getAttribute("data-section") === sectionId;
+          if (isCurrent) {
+            btn.setAttribute("aria-current", "page");
+            btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        document.querySelectorAll(".page-section").forEach(function (sec) {
+          sec.hidden = sec.id !== "sec-" + sectionId;
+        });
+
+        if (sectionId === "sandbox") renderAllSandbox();
+        if (sectionId === "live") renderLivePreview();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function selectSandboxTab(sbId, shouldFocus) {
+        state.activeSbTab = sbId;
+        var tabs = Array.prototype.slice.call(document.querySelectorAll("#sb-tablist [role='tab']"));
+        tabs.forEach(function (tab) {
+          var selected = tab.getAttribute("data-sb") === sbId;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (shouldFocus) tab.focus();
+          }
+        });
+
+        ["scoring", "sheet100", "lapbylap", "grid", "results"].forEach(function (id) {
+          var panel = document.getElementById("sb-panel-" + id);
+          if (!panel) return;
+          if (id === sbId) {
+            panel.removeAttribute("hidden");
+          } else {
+            panel.setAttribute("hidden", "until-found");
+          }
+        });
+
+        renderAllSandbox();
+      }
+
+      /* =========================================================
+       * 6. RENDER OVERVIEW & ROADMAP ARBITRAGES
+       * ========================================================= */
+      function buildIssueUrl(arb) {
+        var title = encodeURIComponent("[" + arb.id + "] Arbitrage FFCV — " + arb.title);
+        var body = encodeURIComponent(
+          "## Point à trancher : " + arb.id + " — " + arb.title + "\n\n" +
+          "**Question :** " + arb.question + "\n\n" +
+          "**Instance pressentie :** " + arb.owner + "\n\n" +
+          "**Pistes :** " + arb.options + "\n\n" +
+          "### Avis / Décision proposée :\n- "
+        );
+        return REPO_ISSUES_URL + "?title=" + title + "&body=" + body;
+      }
+
+      function renderArbitrages() {
+        var tbody = document.getElementById("overview-arb-tbody");
+        if (tbody) {
+          tbody.innerHTML = ARBITRAGES.map(function (a) {
+            var badgeCls = a.status === "À trancher" ? "badge-amber" : "badge-navy";
+            return (
+              "<tr>" +
+              "<td class='mono'><strong>" + escapeHtml(a.id) + "</strong></td>" +
+              "<td><strong>" + escapeHtml(a.title) + "</strong></td>" +
+              "<td>" + escapeHtml(a.question) + "</td>" +
+              "<td>" + escapeHtml(a.owner) + "</td>" +
+              "<td><span class='badge " + badgeCls + "'>" + escapeHtml(a.status) + "</span></td>" +
+              "<td class='no-print'><a class='btn btn-sm' href='" + buildIssueUrl(a) + "' target='_blank' rel='noopener'>Arbitrer ↗</a></td>" +
+              "</tr>"
+            );
+          }).join("");
+        }
+
+        var cards = document.getElementById("roadmap-cards");
+        if (cards) {
+          cards.innerHTML = ARBITRAGES.map(function (a) {
+            var badgeCls = a.status === "À trancher" ? "badge-amber" : "badge-navy";
+            return (
+              "<div class='card'>" +
+              "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;'>" +
+              "<span class='badge " + badgeCls + "'>" + escapeHtml(a.id + " • " + a.status) + "</span>" +
+              "<span style='font-size:12px;color:var(--ink-500);font-weight:600;'>" + escapeHtml(a.owner) + "</span>" +
+              "</div>" +
+              "<h3>" + escapeHtml(a.title) + "</h3>" +
+              "<p>" + escapeHtml(a.question) + "</p>" +
+              "<p style='font-size:13px;color:var(--ink-500);'><strong>Pistes :</strong> " + escapeHtml(a.options) + "</p>" +
+              "<div style='margin-top:12px;' class='no-print'>" +
+              "<a class='btn btn-sm' href='" + buildIssueUrl(a) + "' target='_blank' rel='noopener'>Ouvrir une fiche d'arbitrage GitHub ↗</a>" +
+              "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+      }
+
+      /* =========================================================
+       * 7. RENDER SANDBOX VIEWS
+       * ========================================================= */
+      function getRaceById(id) {
+        var found = state.comp.races.find(function (r) { return r.id === id; });
+        return found || state.comp.races[state.comp.races.length - 1];
+      }
+
+      function populateRaceSelect(selectEl, currentId) {
+        if (!selectEl) return;
+        selectEl.innerHTML = state.comp.races.map(function (r) {
+          var st = r.status === "in_progress" ? "EN COURS" : "Terminée";
+          return "<option value='" + escapeHtml(r.id) + "'" + (r.id === currentId ? " selected" : "") + ">Manche " + r.raceNumber + " (" + st + " — " + r.passages.length + " pass.)</option>";
+        }).join("");
+      }
+
+      function renderScoringCockpit() {
+        var comp = state.comp;
+        var race = getRaceById(state.selectedRaceId);
+        if (!race) return;
+        state.selectedRaceId = race.id;
+
+        document.getElementById("sb-comp-stats").textContent = comp.competitors.length + " chars • " + comp.races.length + " manches";
+        populateRaceSelect(document.getElementById("sb-race-select"), race.id);
+
+        var finishBtn = document.getElementById("sb-finish-race-btn");
+        finishBtn.style.display = race.status === "in_progress" ? "inline-flex" : "none";
+
+        document.getElementById("sb-next-passage").textContent = String(race.passages.length + 1);
+        document.getElementById("sb-race-standings-title").textContent =
+          "Classement temps réel — Manche " + race.raceNumber + " (" + (race.status === "in_progress" ? "En cours" : "Terminée") + ")";
+
+        // Rising passage list
+        var listEl = document.getElementById("sb-passage-list");
+        if (race.passages.length === 0) {
+          listEl.innerHTML = "<div style='padding:26px;text-align:center;color:var(--ink-400);font-size:13.5px;'>Saisissez un numéro de voile (ex: <code>307</code>) ou cliquez sur <strong>+1 Tour</strong> à droite.</div>";
+        } else {
+          var reversed = race.passages.map(function (p, i) { return { p: p, num: i + 1 }; }).reverse();
+          listEl.innerHTML = reversed.map(function (item) {
+            var c = comp.competitors.find(function (x) { return normalizeSailNumber(x.sailNumber) === normalizeSailNumber(item.p.sailNumber); });
+            var name = c ? c.firstName + " " + c.lastName : "Non inscrit";
+            var ts = new Date(item.p.timestamp).toLocaleTimeString("fr-FR");
+            return (
+              "<div class='passage-row'>" +
+              "<div><span class='mono' style='color:var(--ink-400);margin-right:8px;'>#" + item.num + "</span>" +
+              "<strong class='mono' style='color:var(--blue-600);margin-right:8px;'>" + escapeHtml(item.p.sailNumber) + "</strong>" +
+              "<span>" + escapeHtml(name) + "</span></div>" +
+              "<span class='mono' style='font-size:11.5px;color:var(--ink-400);'>" + escapeHtml(ts) + "</span>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        // Race standings
+        var standings = computeRaceStandings(race, comp.competitors, { disqualifiedAllRaces: comp.disqualifiedAllRaces });
+        var tbody = document.getElementById("sb-race-standings-tbody");
+        tbody.innerHTML = standings.map(function (row) {
+          var trCls = row.rank === 1 && row.status === "OK" ? "row-leader" : "";
+          return (
+            "<tr class='" + trCls + "'>" +
+            "<td class='mono'><strong>" + (row.status === "OK" ? row.rank : escapeHtml(row.status)) + "</strong></td>" +
+            "<td class='mono' style='color:var(--blue-600);font-weight:700;'>" + escapeHtml(row.competitor.sailNumber) + "</td>" +
+            "<td>" + escapeHtml(row.competitor.firstName + " " + row.competitor.lastName) + "</td>" +
+            "<td style='font-size:12px;color:var(--ink-500);'>" + escapeHtml(row.competitor.className) + "</td>" +
+            "<td class='center mono'><strong>" + row.laps + "</strong></td>" +
+            "<td class='center mono'>" + row.points + "</td>" +
+            "<td class='num'><button type='button' class='btn btn-sm sb-plus-tour' data-sail='" + escapeHtml(row.competitor.sailNumber) + "'>+1 Tour</button></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function recordPassage(rawSail, allowTemporary) {
+        var race = getRaceById(state.selectedRaceId);
+        if (!race) return;
+        var defLetter = normalizeSailNumber(document.getElementById("sb-default-letter").value);
+        var formatted = normalizeSailNumber(rawSail);
+        if (!formatted) return;
+        if (/^\d+$/.test(formatted) && defLetter) {
+          formatted = defLetter + formatted;
+        }
+
+        var exists = state.comp.competitors.some(function (c) {
+          return normalizeSailNumber(c.sailNumber) === formatted;
+        });
+
+        var warnBox = document.getElementById("sb-warning-box");
+        var unkBox = document.getElementById("sb-unknown-box");
+
+        if (!exists && !allowTemporary) {
+          if (state.soundEnabled) playBeep(320, 170);
+          state.pendingUnknownSail = formatted;
+          unkBox.innerHTML =
+            "<div style='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;'>" +
+            "<span><strong>Char non inscrit : " + escapeHtml(formatted) + "</strong> — Créer une inscription temporaire et enregistrer le passage ?</span>" +
+            "<span class='cockpit-group'>" +
+            "<button type='button' class='btn btn-coral btn-sm' id='sb-confirm-unk'>Oui, pointer " + escapeHtml(formatted) + "</button>" +
+            "<button type='button' class='btn btn-sm' id='sb-cancel-unk'>Non, annuler</button>" +
+            "</span></div>";
+          unkBox.hidden = false;
+          document.getElementById("sb-confirm-unk").addEventListener("click", function () {
+            recordPassage(formatted, true);
+          });
+          document.getElementById("sb-cancel-unk").addEventListener("click", function () {
+            state.pendingUnknownSail = null;
+            unkBox.hidden = true;
+            document.getElementById("sb-sail-input").value = "";
+            document.getElementById("sb-sail-input").focus();
+          });
+          return;
+        }
+
+        var now = Date.now();
+        var lastSame = null;
+        for (var i = race.passages.length - 1; i >= 0; i--) {
+          if (normalizeSailNumber(race.passages[i].sailNumber) === formatted) {
+            lastSame = race.passages[i];
+            break;
+          }
+        }
+
+        if (lastSame && now - lastSame.timestamp < 8000) {
+          var secs = Math.max(1, Math.round((now - lastSame.timestamp) / 1000));
+          warnBox.innerHTML = "<strong>Alerte double saisie (&lt; 8 s) :</strong> " + escapeHtml(formatted) + " vient déjà d'être pointé il y a " + secs + " s. Utilisez <strong>Ctrl+Z</strong> ou <strong>Annuler</strong> si c'est une erreur.";
+          warnBox.hidden = false;
+          if (state.soundEnabled) playBeep(440, 140);
+        } else {
+          warnBox.hidden = true;
+          if (state.soundEnabled) playBeep(920, 55);
+        }
+
+        if (allowTemporary && !exists) {
+          state.comp.competitors.push({
+            id: "tmp-" + now,
+            lastName: "NON INSCRIT",
+            firstName: formatted,
+            className: "Mini 4",
+            category: "Senior",
+            sailNumber: formatted,
+            club: "Inscription temporaire",
+            fislyId: "",
+            startPosition: ""
+          });
+        }
+
+        race.passages.push({
+          id: "p-" + now + "-" + Math.random().toString(36).slice(2, 6),
+          sailNumber: formatted,
+          timestamp: now
+        });
+
+        state.pendingUnknownSail = null;
+        unkBox.hidden = true;
+        var inp = document.getElementById("sb-sail-input");
+        inp.value = "";
+        inp.focus();
+
+        renderAllSandbox();
+        renderLivePreview();
+      }
+
+      function renderSheet100() {
+        var race = getRaceById(state.s100RaceId);
+        if (!race) return;
+        state.s100RaceId = race.id;
+        populateRaceSelect(document.getElementById("s100-race-select"), race.id);
+
+        var totalPages = Math.max(1, Math.ceil(race.passages.length / 100));
+        if (state.s100Page >= totalPages) state.s100Page = totalPages - 1;
+        var pageOffset = state.s100Page * 100;
+
+        document.getElementById("s100-page-info").textContent =
+          "Feuille " + (state.s100Page + 1) + " / " + totalPages + " (Passages " + (pageOffset + 1) + " à " + (pageOffset + 100) + ")";
+        document.getElementById("s100-prev-btn").disabled = state.s100Page === 0;
+        document.getElementById("s100-next-btn").disabled = state.s100Page >= totalPages - 1;
+
+        var counts = {};
+        var leaderSail = "";
+        var bestCount = 0;
+        race.passages.forEach(function (p) {
+          var s = normalizeSailNumber(p.sailNumber);
+          counts[s] = (counts[s] || 0) + 1;
+          if (counts[s] > bestCount) { bestCount = counts[s]; leaderSail = s; }
+        });
+        document.getElementById("s100-leader-label").textContent = leaderSail || "—";
+
+        var searchSail = normalizeSailNumber(document.getElementById("s100-search").value);
+        var hlLeader = document.getElementById("s100-hl-leader").checked;
+
+        // Anomaly box
+        var anomBox = document.getElementById("s100-anomaly-result");
+        if (state.s100ShowAnomalies) {
+          var anomalies = detectFinishAnomalies(race, state.comp.competitors);
+          anomBox.hidden = false;
+          if (anomalies.length > 0) {
+            anomBox.className = "callout warn";
+            anomBox.innerHTML = "<strong>" + anomalies.length + " anomalie(s) détectée(s) après l'arrivée du 1er :</strong><ul class='clean-list' style='margin-top:6px;'>" +
+              anomalies.map(function (a) { return "<li>" + escapeHtml(a.message) + "</li>"; }).join("") + "</ul>";
+          } else {
+            anomBox.className = "callout ok";
+            anomBox.innerHTML = "<strong>Aucune anomalie de double pointage après l'arrivée du premier.</strong> (Vérifiez visuellement que le 1er n'a pas effectué un tour supplémentaire.)";
+          }
+        } else {
+          anomBox.hidden = true;
+        }
+
+        // Editor bar
+        var editor = document.getElementById("s100-editor");
+        if (state.s100SelectedIdx !== null && race.passages[state.s100SelectedIdx]) {
+          var selP = race.passages[state.s100SelectedIdx];
+          editor.hidden = false;
+          document.getElementById("s100-editor-label").textContent = "Case #" + (state.s100SelectedIdx + 1) + " (" + selP.sailNumber + ") :";
+        } else {
+          editor.hidden = true;
+        }
+
+        var gridHtml = "";
+        for (var col = 0; col < 4; col++) {
+          var colHtml = "<div class='sheet100-col'><div class='sheet100-col-head'><span>Rang</span><span>N° Voile</span></div>";
+          for (var row = 0; row < 25; row++) {
+            var globalIdx = pageOffset + col * 25 + row;
+            var p = race.passages[globalIdx];
+            var sail = p ? normalizeSailNumber(p.sailNumber) : "";
+            var cls = "sheet100-cell";
+            if (state.s100SelectedIdx === globalIdx) cls += " is-selected";
+            else if (searchSail && sail.indexOf(searchSail) !== -1) cls += " is-match";
+            else if (hlLeader && sail && sail === leaderSail) cls += " is-leader";
+
+            colHtml += "<button type='button' class='" + cls + "' data-gidx='" + globalIdx + "'" + (p ? "" : " disabled") + ">" +
+              "<span>" + (globalIdx + 1) + "</span><span><strong>" + escapeHtml(sail || "—") + "</strong></span></button>";
+          }
+          colHtml += "</div>";
+          gridHtml += colHtml;
+        }
+        document.getElementById("s100-grid").innerHTML = gridHtml;
+      }
+
+      function renderLapByLap() {
+        var race = getRaceById(state.lblRaceId);
+        if (!race) return;
+        state.lblRaceId = race.id;
+        populateRaceSelect(document.getElementById("lbl-race-select"), race.id);
+
+        var matrix = buildLapByLapMatrix(race, state.comp.competitors);
+        var focus = normalizeSailNumber(state.lblFocusSail);
+
+        var theadHtml = "<tr><th>Place</th>";
+        for (var l = 0; l < matrix.maxLaps; l++) {
+          theadHtml += "<th class='center mono'>Tour " + (l + 1) + "</th>";
+        }
+        theadHtml += "</tr>";
+        document.getElementById("lbl-thead").innerHTML = theadHtml;
+
+        var maxRows = 0;
+        matrix.laps.forEach(function (arr) { if (arr.length > maxRows) maxRows = arr.length; });
+
+        var tbodyHtml = "";
+        for (var r = 0; r < maxRows; r++) {
+          tbodyHtml += "<tr><td class='mono'><strong>" + (r + 1) + "</strong></td>";
+          for (var c = 0; c < matrix.maxLaps; c++) {
+            var cell = matrix.laps[c][r];
+            if (!cell) {
+              tbodyHtml += "<td class='center' style='color:var(--ink-400);'>—</td>";
+            } else {
+              var cls = "lap-cell";
+              if (focus && cell.sailNumber.indexOf(focus) !== -1) cls += " is-focused";
+              else if (cell.suspicious) cls += " is-suspicious";
+              else if (r === 0) cls += " is-first";
+              var title = cell.suspicious
+                ? "Variation suspecte : " + (cell.rankDelta > 0 ? "+" : "") + cell.rankDelta + " places"
+                : "Cliquer pour suivre ce char";
+              tbodyHtml += "<td class='" + cls + "' data-sail='" + escapeHtml(cell.sailNumber) + "' title='" + escapeHtml(title) + "'>" +
+                escapeHtml(cell.sailNumber) + (cell.suspicious ? " !" : "") + "</td>";
+            }
+          }
+          tbodyHtml += "</tr>";
+        }
+        if (maxRows === 0) {
+          tbodyHtml = "<tr><td colspan='2' style='text-align:center;color:var(--ink-400);padding:20px;'>Aucun passage sur cette manche.</td></tr>";
+        }
+        document.getElementById("lbl-tbody").innerHTML = tbodyHtml;
+      }
+
+      function renderGrids(runMorel, runBalanced) {
+        var pilots = state.comp.competitors;
+        var gridSize = computeMorelGridSize(pilots.length);
+        document.getElementById("grid-morel-badge").textContent =
+          pilots.length < 16 ? "1 ligne (" + pilots.length + " places)" : "3 lignes — Grille " + gridSize;
+
+        if (runMorel) {
+          var draw = generateMorelDraw(pilots);
+          pilots.forEach(function (c) {
+            if (draw.assignments[c.id]) c.startPosition = draw.assignments[c.id];
+          });
+        }
+
+        document.getElementById("grid-morel-output").innerHTML = pilots.map(function (c) {
+          return "<span class='badge badge-slate mono'>" + escapeHtml(c.sailNumber) + " → <strong>" + escapeHtml(c.startPosition || "—") + "</strong></span>";
+        }).join("");
+
+        var rc = Math.max(3, Math.min(12, parseInt(document.getElementById("grid-race-count").value, 10) || 6));
+        if (runBalanced || !state.lastBalancedGrid) {
+          state.lastBalancedGrid = generateBalancedMultiHeatGrid(pilots, rc, 3, runBalanced ? undefined : 42);
+        }
+
+        var bg = state.lastBalancedGrid;
+        document.getElementById("grid-fairness-badge").textContent = "Équité : " + bg.fairnessScore + " %";
+        document.getElementById("grid-balanced-output").innerHTML = bg.races.map(function (r) {
+          return (
+            "<div class='card' style='padding:14px;'>" +
+            "<div style='font-size:12px;font-weight:800;text-transform:uppercase;color:var(--blue-600);margin-bottom:8px;'>Manche " + r.raceNumber + "</div>" +
+            r.rows.map(function (row) {
+              return (
+                "<div style='background:var(--sand-50);border:1px solid var(--border-soft);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:12px;'>" +
+                "<strong style='color:var(--ink-500);'>L" + row.rowNumber + " :</strong> " +
+                "<span class='mono' style='font-weight:700;color:var(--navy-900);'>" +
+                row.pilots.map(function (p) { return escapeHtml(p.sailNumber); }).join(" • ") +
+                "</span></div>"
+              );
+            }).join("") +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderResults() {
+        var comp = state.comp;
+        var rule = document.getElementById("res-rule-select").value;
+        var classF = document.getElementById("res-class-select").value;
+        var catSel = document.getElementById("res-cat-select");
+        var prevCat = catSel.value || "ALL";
+        var cats = [];
+        comp.competitors.forEach(function (c) {
+          if (cats.indexOf(c.category) === -1) cats.push(c.category);
+        });
+        cats.sort();
+        catSel.innerHTML = "<option value='ALL'>Toutes catégories</option>" +
+          cats.map(function (cat) {
+            return "<option value='" + escapeHtml(cat) + "'" + (cat === prevCat ? " selected" : "") + ">" + escapeHtml(cat) + "</option>";
+          }).join("");
+        var catF = catSel.value;
+
+        var rows = computeGeneralStandings(comp, {
+          className: classF === "ALL" ? undefined : classF,
+          category: catF === "ALL" ? undefined : catF,
+          scoringRuleOverride: rule
+        });
+
+        var discards = getDiscardCount(comp.races.length, rule);
+        document.getElementById("res-summary-note").innerHTML =
+          "<strong>Barème FISLY (1er = 0 pt, 2e = 2 pts…)</strong> • " + comp.races.length + " manche(s) • <strong>" + discards + " manche(s) retirée(s)</strong> (règle <code>" + escapeHtml(rule.toUpperCase()) + "</code>)." +
+          (comp.races.length < 4 ? " <em>Astuce : créez une 4e manche dans « 1. Pointage clavier » pour observer le déclenchement automatique du 1er retrait barré en rouge.</em>" : "");
+
+        var table = document.getElementById("res-general-table");
+        table.style.fontSize = state.proclaimMode ? "16.5px" : "13.5px";
+
+        var raceCols = state.proclaimMode ? "" : comp.races.map(function (r) {
+          return "<th class='center mono'>M" + r.raceNumber + "</th>";
+        }).join("") + "<th class='center'>Pén.</th>";
+
+        document.getElementById("res-general-thead").innerHTML =
+          "<tr><th>Pl.</th><th>N°</th><th>Pilote</th><th>Club</th>" + raceCols + "<th class='center'>Total</th></tr>";
+
+        document.getElementById("res-general-tbody").innerHTML = rows.map(function (row) {
+          var trCls = row.rank <= 3 ? "row-podium" : "";
+          var scoreCells = state.proclaimMode ? "" : row.raceScores.map(function (rs) {
+            var cls = "center mono";
+            if (rs.discarded) cls += " score-discarded";
+            else if (rs.points === 0) cls += " score-win";
+            return "<td class='" + cls + "'>" + rs.points + "</td>";
+          }).join("") + "<td class='center mono' style='color:var(--coral-700);'>" + (row.penaltyPoints || "") + "</td>";
+
+          var meta = state.proclaimMode ? "" : " <span style='font-size:11.5px;color:var(--ink-400);'>" + escapeHtml(row.competitor.className + " • " + row.competitor.category) + "</span>";
+          return (
+            "<tr class='" + trCls + "'>" +
+            "<td class='mono'><strong>" + row.rank + "</strong></td>" +
+            "<td class='mono' style='color:var(--blue-600);font-weight:700;'>" + escapeHtml(row.competitor.sailNumber) + "</td>" +
+            "<td><strong>" + escapeHtml(row.competitor.firstName + " " + row.competitor.lastName) + "</strong>" + meta + "</td>" +
+            "<td>" + escapeHtml(row.competitor.club) + "</td>" +
+            scoreCells +
+            "<td class='center mono' style='font-weight:800;color:var(--navy-900);'>" + row.totalPoints + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        // Penalty form selects & list
+        var penPilot = document.getElementById("pen-pilot");
+        var prevPilot = penPilot.value;
+        penPilot.innerHTML = comp.competitors.map(function (c) {
+          return "<option value='" + escapeHtml(c.id) + "'" + (c.id === prevPilot ? " selected" : "") + ">" + escapeHtml(c.sailNumber + " — " + c.firstName + " " + c.lastName) + "</option>";
+        }).join("");
+
+        var penReason = document.getElementById("pen-reason");
+        if (penReason.options.length === 0) {
+          penReason.innerHTML = OFFICIAL_FISLY_PENALTY_REASONS.map(function (r) {
+            return "<option value='" + escapeHtml(r.code) + "'>" + escapeHtml(r.labelFr) + "</option>";
+          }).join("");
+        }
+
+        var penList = document.getElementById("pen-list");
+        if (comp.penalties.length === 0) {
+          penList.innerHTML = "<div style='color:var(--ink-400);padding:8px 0;'>Aucune pénalité enregistrée.</div>";
+        } else {
+          penList.innerHTML = comp.penalties.map(function (p) {
+            var reasonObj = OFFICIAL_FISLY_PENALTY_REASONS.find(function (r) { return r.code === p.reasonCode; });
+            return (
+              "<div style='display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-soft);gap:8px;'>" +
+              "<div><strong class='mono' style='color:var(--blue-600);'>" + escapeHtml(p.sailNumber) + "</strong> " +
+              "<span class='badge badge-coral mono'>+" + p.points + " pts</span>" +
+              "<div style='font-size:12px;color:var(--ink-500);'>" + escapeHtml(reasonObj ? reasonObj.labelFr : p.reasonCode) + (p.note ? " — " + escapeHtml(p.note) : "") + "</div></div>" +
+              "<button type='button' class='btn btn-sm pen-del-btn' data-penid='" + escapeHtml(p.id) + "'>Retirer</button>" +
+              "</div>"
+            );
+          }).join("");
+        }
+
+        // Team standings
+        var teams = computeTeamStandings(rows, 3);
+        var teamsEl = document.getElementById("res-teams-list");
+        if (teams.length === 0) {
+          teamsEl.innerHTML = "<div style='color:var(--ink-400);font-size:13px;'>Il faut au moins 3 pilotes d'un même club dans la sélection active.</div>";
+        } else {
+          teamsEl.innerHTML = teams.map(function (t) {
+            return (
+              "<div style='border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--sand-50);'>" +
+              "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;'>" +
+              "<strong>#" + t.rank + " — " + escapeHtml(t.club) + "</strong>" +
+              "<span class='mono' style='font-weight:800;color:var(--blue-600);'>" + t.totalPoints + " pts</span></div>" +
+              "<div style='display:flex;flex-wrap:wrap;gap:6px;'>" +
+              t.members.map(function (m) {
+                return "<span class='badge badge-slate mono'>" + escapeHtml(m.competitor.sailNumber) + " " + escapeHtml(m.competitor.lastName) + " (" + m.points + ")</span>";
+              }).join("") +
+              "</div></div>"
+            );
+          }).join("");
+        }
+      }
+
+      function renderLivePreview() {
+        var comp = state.comp;
+        var race = comp.races.find(function (r) { return r.status === "in_progress"; }) || comp.races[comp.races.length - 1];
+        if (!race) return;
+
+        var fav = normalizeSailNumber(document.getElementById("live-fav-input").value);
+        document.getElementById("live-sync-time").textContent = "MAJ " + new Date().toLocaleTimeString("fr-FR");
+        document.getElementById("live-ticker-head").textContent = "Derniers passages pointés — Manche " + race.raceNumber + " (" + race.passages.length + ")";
+        document.getElementById("live-standings-head").textContent = "Classement instantané — Manche " + race.raceNumber + " (" + (race.status === "in_progress" ? "En cours" : "Terminée") + ")";
+
+        var recent = race.passages.map(function (p, idx) { return { p: p, num: idx + 1 }; }).reverse().slice(0, 14);
+        document.getElementById("live-ticker-list").innerHTML = recent.map(function (item) {
+          var c = comp.competitors.find(function (x) { return normalizeSailNumber(x.sailNumber) === normalizeSailNumber(item.p.sailNumber); });
+          return (
+            "<div style='display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #1E293B;font-size:13px;'>" +
+            "<div><span class='mono' style='color:#64748B;margin-right:8px;'>#" + item.num + "</span>" +
+            "<strong class='mono' style='color:#38BDF8;margin-right:8px;'>" + escapeHtml(item.p.sailNumber) + "</strong>" +
+            "<span>" + escapeHtml(c ? c.firstName + " " + c.lastName : "") + "</span></div>" +
+            "<span class='mono' style='color:#64748B;font-size:11.5px;'>" + escapeHtml(new Date(item.p.timestamp).toLocaleTimeString("fr-FR")) + "</span>" +
+            "</div>"
+          );
+        }).join("") || "<div style='padding:20px;text-align:center;color:#64748B;'>En attente du premier passage...</div>";
+
+        var rows = computeRaceStandings(race, comp.competitors, { disqualifiedAllRaces: comp.disqualifiedAllRaces });
+        document.getElementById("live-standings-tbody").innerHTML = rows.map(function (row) {
+          var isFav = fav && (normalizeSailNumber(row.competitor.sailNumber).indexOf(fav) !== -1 || row.competitor.lastName.toUpperCase().indexOf(fav) !== -1);
+          var trCls = isFav ? "live-fav" : (row.rank === 1 && row.status === "OK" ? "live-first" : "");
+          return (
+            "<tr class='" + trCls + "'>" +
+            "<td class='mono'><strong>" + (row.status === "OK" ? row.rank : escapeHtml(row.status)) + "</strong></td>" +
+            "<td class='mono' style='color:#38BDF8;font-weight:800;'>" + escapeHtml(row.competitor.sailNumber) + "</td>" +
+            "<td>" + escapeHtml(row.competitor.firstName + " " + row.competitor.lastName) + "</td>" +
+            "<td style='color:#94A3B8;'>" + escapeHtml(row.competitor.club) + "</td>" +
+            "<td class='center mono' style='color:#34D399;font-weight:800;'>" + row.laps + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function renderAllSandbox() {
+        renderScoringCockpit();
+        renderSheet100();
+        renderLapByLap();
+        renderGrids(false, false);
+        renderResults();
+      }
+
+      /* =========================================================
+       * 8. EXPORTS (Real downloads in browser)
+       * ========================================================= */
+      function downloadFile(content, filename, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportFederalJson() {
+        var comp = state.comp;
+        var rule = document.getElementById("res-rule-select").value;
+        var rows = computeGeneralStandings(comp, { scoringRuleOverride: rule });
+        var payload = {
+          schemaVersion: "windpointage-federal-1.0",
+          exportedAt: new Date().toISOString(),
+          competition: {
+            id: comp.id,
+            date: comp.date,
+            city: comp.city,
+            clubOrganizer: comp.clubOrganizer,
+            clubCode: comp.clubCode,
+            federationLevel: comp.federationLevel,
+            raceName: comp.raceName
+          },
+          groupName: comp.groupName,
+          standings: rows.map(function (r) {
+            return {
+              rank: r.rank,
+              sailNumber: r.competitor.sailNumber,
+              fislyId: r.competitor.fislyId,
+              lastName: r.competitor.lastName,
+              firstName: r.competitor.firstName,
+              className: r.competitor.className,
+              category: r.competitor.category,
+              club: r.competitor.club,
+              totalPoints: r.totalPoints,
+              penaltyPoints: r.penaltyPoints,
+              races: r.raceScores
+            };
+          })
+        };
+        downloadFile(JSON.stringify(payload, null, 2), "FEDERAL_" + comp.date + "_" + comp.slug + ".json", "application/json;charset=utf-8");
+      }
+
+      function exportHtmlTable() {
+        var comp = state.comp;
+        var rule = document.getElementById("res-rule-select").value;
+        var rows = computeGeneralStandings(comp, { scoringRuleOverride: rule });
+        var raceHeaders = comp.races.map(function (r) { return "<th>M" + r.raceNumber + "</th>"; }).join("");
+        var bodyRows = rows.map(function (r) {
+          var cells = r.raceScores.map(function (rs) {
+            return "<td style='text-align:center;" + (rs.discarded ? "color:#B83D1F;text-decoration:line-through;" : "") + "'>" + rs.points + "</td>";
+          }).join("");
+          return "<tr><td><strong>" + r.rank + "</strong></td><td>" + escapeHtml(r.competitor.sailNumber) + "</td><td>" +
+            escapeHtml(r.competitor.firstName + " " + r.competitor.lastName) + "</td><td>" + escapeHtml(r.competitor.className) +
+            "</td><td>" + escapeHtml(r.competitor.club) + "</td>" + cells + "<td style='text-align:center'>" + (r.penaltyPoints || "") +
+            "</td><td style='text-align:center'><strong>" + r.totalPoints + "</strong></td></tr>";
+        }).join("");
+        var doc = "<!doctype html><html lang='fr'><head><meta charset='utf-8'><title>" + escapeHtml(comp.raceName) +
+          "</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#162231}table{border-collapse:collapse;width:100%;margin-top:16px}th,td{border:1px solid #DCE3EC;padding:7px 10px;font-size:13px}th{background:#0B2545;color:#fff}</style></head><body>" +
+          "<h1>" + escapeHtml(comp.raceName) + "</h1><p>" + escapeHtml(comp.clubOrganizer + " — " + comp.city + " (" + comp.date + ")") +
+          "</p><table><thead><tr><th>Pl.</th><th>N°</th><th>Pilote</th><th>Classe</th><th>Club</th>" + raceHeaders +
+          "<th>Pén.</th><th>Total</th></tr></thead><tbody>" + bodyRows + "</tbody></table></body></html>";
+        downloadFile(doc, comp.slug + "_resultats.html", "text/html;charset=utf-8");
+      }
+
+      /* =========================================================
+       * 9. EVENT WIRING
+       * ========================================================= */
+      function wireEvents() {
+        // Main navigation
+        document.querySelectorAll("#main-nav .nav-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showSection(btn.getAttribute("data-section"));
+          });
+        });
+
+        // Quick jump buttons
+        document.querySelectorAll("[data-jump]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showSection(btn.getAttribute("data-jump"));
+          });
+        });
+
+        // Sandbox inner tablist (clicks + keyboard ArrowLeft/Right/Home/End + beforematch)
+        var sbTabs = Array.prototype.slice.call(document.querySelectorAll("#sb-tablist [role='tab']"));
+        sbTabs.forEach(function (tab, idx) {
+          tab.addEventListener("click", function () {
+            selectSandboxTab(tab.getAttribute("data-sb"), false);
+          });
+          tab.addEventListener("keydown", function (e) {
+            var next = null;
+            if (e.key === "ArrowRight") next = sbTabs[(idx + 1) % sbTabs.length];
+            else if (e.key === "ArrowLeft") next = sbTabs[(idx - 1 + sbTabs.length) % sbTabs.length];
+            else if (e.key === "Home") next = sbTabs[0];
+            else if (e.key === "End") next = sbTabs[sbTabs.length - 1];
+            if (next) {
+              e.preventDefault();
+              selectSandboxTab(next.getAttribute("data-sb"), true);
+            }
+          });
+        });
+
+        ["scoring", "sheet100", "lapbylap", "grid", "results"].forEach(function (id) {
+          var panel = document.getElementById("sb-panel-" + id);
+          if (panel) {
+            panel.addEventListener("beforematch", function () {
+              selectSandboxTab(id, false);
+            });
+          }
+        });
+
+        // Sandbox header controls
+        document.getElementById("sb-sunlight-btn").addEventListener("click", function () {
+          state.sunlightMode = !state.sunlightMode;
+          document.getElementById("sandbox-shell").classList.toggle("sunlight", state.sunlightMode);
+          this.textContent = "Mode Plein Soleil : " + (state.sunlightMode ? "ON" : "OFF");
+        });
+
+        document.getElementById("sb-reset-btn").addEventListener("click", function () {
+          state.comp = createDemoCompetition();
+          state.selectedRaceId = "race-3";
+          state.s100RaceId = "race-3";
+          state.lblRaceId = "race-3";
+          state.s100Page = 0;
+          state.s100SelectedIdx = null;
+          state.s100ShowAnomalies = false;
+          state.lastBalancedGrid = null;
+          document.getElementById("sb-warning-box").hidden = true;
+          document.getElementById("sb-unknown-box").hidden = true;
+          renderAllSandbox();
+          renderLivePreview();
+        });
+
+        // Scoring cockpit controls
+        document.getElementById("sb-race-select").addEventListener("change", function () {
+          state.selectedRaceId = this.value;
+          renderScoringCockpit();
+        });
+
+        document.getElementById("sb-new-race-btn").addEventListener("click", function () {
+          var nextNum = state.comp.races.length + 1;
+          var newRace = {
+            id: "race-" + Date.now(),
+            raceNumber: nextNum,
+            status: "in_progress",
+            passages: [],
+            disqualifiedSailNumbers: []
+          };
+          state.comp.races.push(newRace);
+          state.selectedRaceId = newRace.id;
+          state.s100RaceId = newRace.id;
+          state.lblRaceId = newRace.id;
+          renderAllSandbox();
+          renderLivePreview();
+          document.getElementById("sb-sail-input").focus();
+        });
+
+        document.getElementById("sb-finish-race-btn").addEventListener("click", function () {
+          var race = getRaceById(state.selectedRaceId);
+          if (race) race.status = "finished";
+          renderAllSandbox();
+          renderLivePreview();
+        });
+
+        document.getElementById("sb-score-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          recordPassage(document.getElementById("sb-sail-input").value, false);
+        });
+
+        document.getElementById("sb-undo-btn").addEventListener("click", function () {
+          var race = getRaceById(state.selectedRaceId);
+          if (race && race.passages.length > 0) {
+            race.passages.pop();
+            document.getElementById("sb-warning-box").hidden = true;
+            renderAllSandbox();
+            renderLivePreview();
+          }
+        });
+
+        document.getElementById("sb-panel-scoring").addEventListener("keydown", function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+            e.preventDefault();
+            document.getElementById("sb-undo-btn").click();
+          }
+        });
+
+        document.querySelectorAll(".quick-letter-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var inp = document.getElementById("sb-sail-input");
+            var letter = btn.getAttribute("data-letter");
+            inp.value = letter + inp.value.replace(/^[A-Za-z]+/, "");
+            inp.focus();
+          });
+        });
+
+        document.getElementById("sb-race-standings-tbody").addEventListener("click", function (e) {
+          var btn = e.target.closest(".sb-plus-tour");
+          if (btn) recordPassage(btn.getAttribute("data-sail"), false);
+        });
+
+        document.getElementById("sb-sound-btn").addEventListener("click", function () {
+          state.soundEnabled = !state.soundEnabled;
+          this.textContent = "Bip : " + (state.soundEnabled ? "ON" : "OFF");
+        });
+
+        document.getElementById("sb-sim10-btn").addEventListener("click", function () {
+          var race = getRaceById(state.selectedRaceId);
+          if (!race) return;
+          var now = Date.now();
+          for (var i = 0; i < 10; i++) {
+            var pick = state.comp.competitors[Math.floor(Math.random() * state.comp.competitors.length)];
+            race.passages.push({ id: "sim-" + now + "-" + i, sailNumber: pick.sailNumber, timestamp: now + i * 1000 });
+          }
+          renderAllSandbox();
+          renderLivePreview();
+        });
+
+        // Chrono
+        function updateChronoUi() {
+          var m = Math.floor(state.chronoSeconds / 60);
+          var s = state.chronoSeconds % 60;
+          document.getElementById("sb-chrono-display").textContent =
+            (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        }
+        document.getElementById("sb-chrono-toggle").addEventListener("click", function () {
+          state.chronoRunning = !state.chronoRunning;
+          this.textContent = state.chronoRunning ? "Pause" : "Start";
+          if (state.chronoRunning) {
+            state.chronoTimer = setInterval(function () {
+              state.chronoSeconds += 1;
+              updateChronoUi();
+            }, 1000);
+          } else {
+            clearInterval(state.chronoTimer);
+          }
+        });
+        document.getElementById("sb-chrono-reset").addEventListener("click", function () {
+          state.chronoRunning = false;
+          clearInterval(state.chronoTimer);
+          state.chronoSeconds = 0;
+          document.getElementById("sb-chrono-toggle").textContent = "Start";
+          updateChronoUi();
+        });
+
+        // Sheet 100 controls
+        document.getElementById("s100-race-select").addEventListener("change", function () {
+          state.s100RaceId = this.value;
+          state.s100Page = 0;
+          state.s100SelectedIdx = null;
+          state.s100ShowAnomalies = false;
+          renderSheet100();
+        });
+        document.getElementById("s100-search").addEventListener("input", renderSheet100);
+        document.getElementById("s100-hl-leader").addEventListener("change", renderSheet100);
+        document.getElementById("s100-prev-btn").addEventListener("click", function () {
+          state.s100Page = Math.max(0, state.s100Page - 1);
+          renderSheet100();
+        });
+        document.getElementById("s100-next-btn").addEventListener("click", function () {
+          state.s100Page += 1;
+          renderSheet100();
+        });
+        document.getElementById("s100-check-btn").addEventListener("click", function () {
+          state.s100ShowAnomalies = true;
+          renderSheet100();
+        });
+        document.getElementById("s100-inject-anomaly-btn").addEventListener("click", function () {
+          var race = getRaceById(state.s100RaceId);
+          if (!race) return;
+          var targetSail = "F307";
+          var standings = computeRaceStandings(race, state.comp.competitors);
+          if (standings[0] && normalizeSailNumber(standings[0].competitor.sailNumber) === targetSail) {
+            targetSail = standings[1] ? standings[1].competitor.sailNumber : "B42";
+          }
+          race.passages.push({ id: "anom-" + Date.now() + "-1", sailNumber: targetSail, timestamp: Date.now() });
+          race.passages.push({ id: "anom-" + Date.now() + "-2", sailNumber: targetSail, timestamp: Date.now() + 2000 });
+          state.s100ShowAnomalies = true;
+          renderAllSandbox();
+          renderLivePreview();
+        });
+
+        document.getElementById("s100-grid").addEventListener("click", function (e) {
+          var cell = e.target.closest(".sheet100-cell");
+          if (!cell || cell.disabled) return;
+          var idx = parseInt(cell.getAttribute("data-gidx"), 10);
+          var race = getRaceById(state.s100RaceId);
+          if (!race || !race.passages[idx]) return;
+          state.s100SelectedIdx = idx;
+          document.getElementById("s100-editor-input").value = normalizeSailNumber(race.passages[idx].sailNumber);
+          renderSheet100();
+        });
+
+        function mutateSheet(action) {
+          var race = getRaceById(state.s100RaceId);
+          var idx = state.s100SelectedIdx;
+          if (!race || idx === null || !race.passages[idx]) return;
+          var val = normalizeSailNumber(document.getElementById("s100-editor-input").value);
+          if (action === "replace" && val) {
+            race.passages[idx].sailNumber = val;
+          } else if (action === "insert" && val) {
+            race.passages.splice(idx, 0, { id: "ins-" + Date.now(), sailNumber: val, timestamp: race.passages[idx].timestamp });
+          } else if (action === "delete") {
+            race.passages.splice(idx, 1);
+          } else if (action === "dsq") {
+            var sail = normalizeSailNumber(race.passages[idx].sailNumber);
+            if (race.disqualifiedSailNumbers.indexOf(sail) === -1) race.disqualifiedSailNumbers.push(sail);
+          }
+          state.s100SelectedIdx = null;
+          renderAllSandbox();
+          renderLivePreview();
+        }
+        document.getElementById("s100-replace-btn").addEventListener("click", function () { mutateSheet("replace"); });
+        document.getElementById("s100-insert-btn").addEventListener("click", function () { mutateSheet("insert"); });
+        document.getElementById("s100-delete-btn").addEventListener("click", function () { mutateSheet("delete"); });
+        document.getElementById("s100-dsq-btn").addEventListener("click", function () { mutateSheet("dsq"); });
+        document.getElementById("s100-close-editor-btn").addEventListener("click", function () {
+          state.s100SelectedIdx = null;
+          renderSheet100();
+        });
+
+        // Lap by lap controls
+        document.getElementById("lbl-race-select").addEventListener("change", function () {
+          state.lblRaceId = this.value;
+          renderLapByLap();
+        });
+        document.getElementById("lbl-focus-input").addEventListener("input", function () {
+          state.lblFocusSail = this.value;
+          renderLapByLap();
+        });
+        document.getElementById("lbl-clear-btn").addEventListener("click", function () {
+          state.lblFocusSail = "";
+          document.getElementById("lbl-focus-input").value = "";
+          renderLapByLap();
+        });
+        document.getElementById("lbl-tbody").addEventListener("click", function (e) {
+          var td = e.target.closest(".lap-cell");
+          if (!td) return;
+          state.lblFocusSail = td.getAttribute("data-sail");
+          document.getElementById("lbl-focus-input").value = state.lblFocusSail;
+          renderLapByLap();
+        });
+
+        // Grids controls
+        document.getElementById("grid-run-morel-btn").addEventListener("click", function () { renderGrids(true, false); });
+        document.getElementById("grid-run-balanced-btn").addEventListener("click", function () { renderGrids(false, true); });
+
+        // Results & penalties controls
+        document.getElementById("res-rule-select").addEventListener("change", renderResults);
+        document.getElementById("res-class-select").addEventListener("change", renderResults);
+        document.getElementById("res-cat-select").addEventListener("change", renderResults);
+        document.getElementById("res-proclaim-btn").addEventListener("click", function () {
+          state.proclaimMode = !state.proclaimMode;
+          this.textContent = "Mode Proclamer : " + (state.proclaimMode ? "ON" : "OFF");
+          renderResults();
+        });
+        document.getElementById("res-export-html-btn").addEventListener("click", exportHtmlTable);
+        document.getElementById("res-export-fed-btn").addEventListener("click", exportFederalJson);
+
+        document.getElementById("pen-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var cid = document.getElementById("pen-pilot").value;
+          var pilot = state.comp.competitors.find(function (c) { return c.id === cid; });
+          var pts = parseInt(document.getElementById("pen-points").value, 10) || 0;
+          var reason = document.getElementById("pen-reason").value;
+          if (!pilot || pts <= 0) return;
+          state.comp.penalties.push({
+            id: "pen-" + Date.now(),
+            competitorId: pilot.id,
+            sailNumber: pilot.sailNumber,
+            points: pts,
+            reasonCode: reason,
+            note: "Ajouté en démonstration"
+          });
+          renderResults();
+        });
+
+        document.getElementById("pen-list").addEventListener("click", function (e) {
+          var btn = e.target.closest(".pen-del-btn");
+          if (!btn) return;
+          var pid = btn.getAttribute("data-penid");
+          state.comp.penalties = state.comp.penalties.filter(function (p) { return p.id !== pid; });
+          renderResults();
+        });
+
+        // Live preview controls
+        document.getElementById("live-fav-input").addEventListener("input", renderLivePreview);
+        document.getElementById("live-tv-toggle").addEventListener("click", function () {
+          state.liveTvMode = !state.liveTvMode;
+          document.getElementById("live-stage").classList.toggle("tv-mode", state.liveTvMode);
+          this.textContent = state.liveTvMode ? "Quitter Mode Écran Géant / TV" : "Activer Mode Écran Géant / TV";
+        });
+        document.getElementById("live-sim1-btn").addEventListener("click", function () {
+          var race = state.comp.races.find(function (r) { return r.status === "in_progress"; }) || state.comp.races[state.comp.races.length - 1];
+          if (!race) return;
+          var pick = state.comp.competitors[Math.floor(Math.random() * state.comp.competitors.length)];
+          race.passages.push({ id: "live-" + Date.now(), sailNumber: pick.sailNumber, timestamp: Date.now() });
+          renderAllSandbox();
+          renderLivePreview();
+        });
+      }
+
+      /* =========================================================
+       * 10. INIT & TEST HOOK
+       * ========================================================= */
+      renderArbitrages();
+      wireEvents();
+      renderAllSandbox();
+      renderLivePreview();
+
+      // Expose pure domain helpers for automated verification
+      window.__WP_ENGINE__ = {
+        getDiscardCount: getDiscardCount,
+        computeRaceStandings: computeRaceStandings,
+        detectFinishAnomalies: detectFinishAnomalies,
+        buildLapByLapMatrix: buildLapByLapMatrix,
+        computeGeneralStandings: computeGeneralStandings,
+        computeTeamStandings: computeTeamStandings,
+        computeMorelGridSize: computeMorelGridSize,
+        generateMorelDraw: generateMorelDraw,
+        generateBalancedMultiHeatGrid: generateBalancedMultiHeatGrid,
+        createDemoCompetition: createDemoCompetition
+      };
+    })();
+  </script>
+</body>
+</html>
