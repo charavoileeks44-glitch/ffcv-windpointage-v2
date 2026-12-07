@@ -1006,6 +1006,74 @@
       color: var(--navy-900);
     }
 
+    /* Upstream FFCV Calendar Bridge & 4-stage Ecosystem */
+    .arch-flow-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .arch-box.upstream-box { border-top-color: var(--blue-500); }
+
+    .cal-bridge {
+      background: var(--sand-50);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+
+    .cal-bridge-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cal-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cal-card:hover {
+      border-color: var(--blue-500);
+    }
+
+    .cal-card.active {
+      border-color: var(--navy-900);
+      background: var(--blue-50);
+      box-shadow: 0 0 0 2px rgba(29, 91, 140, 0.14);
+    }
+
+    .cal-notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-700);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     /* Footer */
     footer {
       max-width: 1220px;
@@ -1024,7 +1092,7 @@
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3, .arch-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .arch-flow, .arch-flow-4, .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cockpit-grid, .live-grid { grid-template-columns: 1fr; }
       .sheet100-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1034,7 +1102,7 @@
       .brand-sub { display: none; }
       main { padding: 18px 14px 48px; }
       .hero { padding: 22px 18px; }
-      .kpi-grid, .grid-2, .grid-3, .timeline, .arch-flow, .sheet100-grid {
+      .kpi-grid, .grid-2, .grid-3, .timeline, .arch-flow, .arch-flow-4, .cal-grid, .sheet100-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1091,8 +1159,8 @@
         <div class="hero-eyebrow">Fédération Française de Char à Voile • Dossier de consultation technique</div>
         <h1>WindPointage V2 : modernisation du logiciel de pointage et de classement des régates</h1>
         <p>
-          Ce mini-site présente l'application prototype développée à partir du logiciel historique <strong>WindPointage (v3.1.1.3 Windows / .NET)</strong>.
-          Il permet à la Fédération, à la Commission Sportive et aux clubs organisateurs d'évaluer l'ergonomie terrain, de tester les calculs FISLY/FFCV dans un bac à sable interactif et de statuer sur les <strong>6 arbitrages</strong> préalables à un déploiement national.
+          Ce mini-site présente l'application prototype développée à partir du logiciel historique <strong>WindPointage (v3.1.1.3 Windows / .NET)</strong> ainsi que l'architecture de flux fédéral envisagée avec le site <strong>ffcv.org</strong> (et/ou les portails de ligues).
+          Principe directeur : <strong>WindPointage reste centré sur son cœur de métier</strong> (pointage fiable sur la plage, calcul des classements et gestion des arbitrages), tandis que l'amont (calendrier, avis de course, inscriptions vérifiées jusqu'au dernier moment) et l'aval (publication des résultats) s'appuient sur le site fédéral.
         </p>
         <div class="hero-actions no-print">
           <button type="button" class="btn btn-coral" data-jump="sandbox">Tester le bac à sable interactif →</button>
@@ -1191,15 +1259,15 @@
 
       <div class="section-head">
         <div>
-          <h2>Chaîne complète d'une compétition dans WindPointage V2</h2>
-          <p>Même déroulé chronologique que l'ancien logiciel, enrichi des contrôles automatiques et de la diffusion web.</p>
+          <h2>Chaîne complète d'une compétition (Amont FFCV → WindPointage V2 → Résultats)</h2>
+          <p>WindPointage V2 conserve son cœur de métier (classements fiables et jury) en se connectant en 1 clic à la compétition déjà préparée sur le site fédéral.</p>
         </div>
       </div>
       <div class="timeline">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h4>Compétition &amp; Inscrits</h4>
-          <p>Création ou ouverture <code>.json</code>/<code>.wpf</code>, collage 6 colonnes Excel ou import <code>.xlsx</code>, détection doublons.</p>
+          <h4>Amont FFCV &amp; Chargement</h4>
+          <p>Compétition, avis de course et inscrits vérifiés hébergés sur <code>ffcv.org</code> (ou ligue) : clic direct pour charger ou actualiser les retardataires (secours <code>.json</code>/Excel hors-ligne).</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
@@ -1209,7 +1277,7 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <h4>Pointage plage</h4>
-          <p>Saisie rapide clavier/souris hors-ligne, gestion des non-inscrits temporaires, chrono et alerte doublon &lt; 8 s.</p>
+          <p>Saisie rapide clavier/tablette hors-ligne, gestion des non-inscrits temporaires, chrono et alerte doublon &lt; 8 s.</p>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
@@ -1218,8 +1286,8 @@
         </div>
         <div class="step-card">
           <div class="step-num">5</div>
-          <h4>Résultats &amp; Live</h4>
-          <p>Barèmes FISLY/Mini 4/Blokart, classement Clubs Top 3, Mode Proclamer, Page Live/TV et export Fédéral JSON.</p>
+          <h4>Live &amp; Retour FFCV</h4>
+          <p>Barèmes FISLY/Mini 4/Blokart, classement Clubs Top 3, Mode Proclamer, Page Live/TV et retour sur la fiche course <code>ffcv.org</code>.</p>
         </div>
       </div>
     </section>
@@ -1359,6 +1427,22 @@
           <div class="cockpit-group">
             <button type="button" class="btn-header" data-jump="live">Voir l'aperçu Live / TV synchronisé ↗</button>
           </div>
+        </div>
+
+        <!-- Upstream FFCV Calendar Bridge (Simulation amont ffcv.org -> WindPointage V2) -->
+        <div class="cal-bridge no-print">
+          <div class="cal-bridge-head">
+            <div>
+              <strong style="font-size:13.5px;color:var(--navy-900);">Amont Calendrier FFCV / Ligues — Charger une compétition préparée en 1 clic</strong>
+              <span style="font-size:12px;color:var(--ink-500);margin-left:8px;">(Avis de course, directeur de course et inscrits pré-vérifiés importés depuis <code>ffcv.org</code>)</span>
+            </div>
+            <div class="cockpit-group">
+              <button type="button" class="btn btn-green btn-sm" id="sb-sync-late-btn">Actualiser retardataires (+inscrits)</button>
+              <span id="sb-sync-feedback" style="font-size:12px;color:var(--green-700);font-weight:600;"></span>
+            </div>
+          </div>
+          <div class="cal-grid" id="sb-calendar-grid"></div>
+          <div class="cal-notice" id="sb-calendar-notice"></div>
         </div>
 
         <!-- Accessible WAI-ARIA Tablist for Sandbox Sub-Views -->
@@ -1677,47 +1761,95 @@
     <section id="sec-architecture" class="page-section" hidden>
       <div class="section-head">
         <div>
-          <h2>Architecture technique &amp; Flux de remontée fédérale</h2>
-          <p>État vérifié du prototype <code>windpointage-v2</code> et architecture cible pour un déploiement multi-clubs FFCV.</p>
+          <h2>Architecture écosystème &amp; Flux de bout en bout (ffcv.org ↔ WindPointage V2)</h2>
+          <p>Séparation nette des responsabilités : le site fédéral (ou portails de ligues) gère l'amont et l'aval ; WindPointage V2 reste centré sur le pointage fiable, le calcul des classements et le Jury.</p>
         </div>
       </div>
 
-      <div class="arch-flow">
-        <div class="arch-box">
-          <span class="badge badge-navy" style="margin-bottom:8px;">Couche 1 • Plage (Hors-ligne)</span>
-          <h3>Poste Pointage Navigateur</h3>
-          <p>Interface Next.js 16 / React 19 / TypeScript. Validation des structures par <strong>Zod</strong>. Persistance immédiate dans <code>localStorage</code> + sauvegarde manuelle en fichier unique <code>.windpointage.json</code>.</p>
+      <div class="callout" style="margin-top:0;margin-bottom:18px;">
+        <strong>Principe d'architecture :</strong> ne pas transformer WindPointage en usine à gaz administrative. Le club renseigne sa course une seule fois sur le site FFCV (avis de course, marées, classes, directeur de course, inscriptions en ligne jusqu'au dernier moment). Sur la plage, le pointeur clique sur la course du calendrier depuis son PC ou sa tablette pour charger les inscrits vérifiés, puis travaille 100 % hors-ligne.
+      </div>
+
+      <div class="arch-flow-4">
+        <div class="arch-box upstream-box">
+          <span class="badge badge-navy" style="margin-bottom:8px;">1. Amont • Site FFCV / Ligues</span>
+          <h3>Calendrier &amp; Inscriptions</h3>
+          <p>Hébergé sur <code>ffcv.org</code> (lien direct avec la maquette <em>Site vitrine FFCV</em>). Préparation club + avis de course + inscriptions vérifiées jusqu'au matin de l'épreuve.</p>
           <ul class="clean-list">
-            <li>Zéro dépendance réseau pendant la manche</li>
-            <li>Import <code>.xlsx/.ods/.csv</code> (SheetJS) &amp; collage 6 colonnes</li>
-            <li>Moteur pur testé (12 tests Vitest)</li>
+            <li>Métadonnées officielles (club, ligue, niveau, classes, arbitre)</li>
+            <li>Contrôle licences (<code>myffcv</code>) en amont</li>
+            <li>Flux sortant <code>ffcv-competition-manifest-1.0</code></li>
+          </ul>
+        </div>
+        <div class="arch-box">
+          <span class="badge badge-navy" style="margin-bottom:8px;">2. Plage • WindPointage V2</span>
+          <h3>Pointage, Classements &amp; Jury</h3>
+          <p>Cœur de métier sur PC ou tablette (Next.js 16 / React 19 / TypeScript / Zod). Chargement en 1 clic + synchro incrémentale des retardataires sans écraser les saisies locales.</p>
+          <ul class="clean-list">
+            <li>100 % autonome hors-ligne (<code>localStorage</code> + <code>.json</code>)</li>
+            <li>Moteur pur FISLY/Mini 4/Blokart (12 tests Vitest)</li>
+            <li>Secours manuel : collage 6 col., Excel, <code>.wpf</code></li>
           </ul>
         </div>
         <div class="arch-box live-box">
-          <span class="badge badge-green" style="margin-bottom:8px;">Couche 2 • Diffusion temps réel</span>
-          <h3>Portail Live Clubs &amp; Écran TV</h3>
-          <p>Remplace <code>exchange.wpe</code>. Synchro instantanée en local par <code>BroadcastChannel</code> et diffusion distante par API REST <code>/api/live/[slug]</code>.</p>
+          <span class="badge badge-green" style="margin-bottom:8px;">3. Temps réel • Public &amp; Club</span>
+          <h3>Portail Live &amp; Écran TV</h3>
+          <p>Remplace <code>exchange.wpe</code>. Synchro 0 latence en double écran (<code>BroadcastChannel</code>) et push API <code>/api/live/[slug]</code> dès que la 4G est présente.</p>
           <ul class="clean-list">
-            <li>Prototype actuel : persistance JSON serveur <code>.data/</code></li>
-            <li>Cible FFCV : instance hébergée + base PostgreSQL + comptes clubs</li>
+            <li>Mode Écran Géant club &amp; suivi pilote mobile</li>
+            <li>Prototype actuel : API locale <code>.data/</code></li>
+            <li>Cible : instance mutualisée FFCV / Ligues</li>
           </ul>
         </div>
         <div class="arch-box fed-box">
-          <span class="badge badge-coral" style="margin-bottom:8px;">Couche 3 • FFCV / FISLY</span>
-          <h3>Remontée &amp; Classements Nationaux</h3>
-          <p>Export standardisé prêt pour l'intégration automatique dans les classements fédéraux sans ressaisie Excel manuelle.</p>
+          <span class="badge badge-coral" style="margin-bottom:8px;">4. Aval • Fiche Course FFCV</span>
+          <h3>Résultats &amp; Classement National</h3>
+          <p>Les résultats validés par le Jury repartent avec le même <code>competition.id</code> pour alimenter automatiquement la fiche course <code>ffcv.org</code> et les classements nationaux.</p>
           <ul class="clean-list">
-            <li>Contrat JSON <code>windpointage-federal-1.0</code></li>
-            <li>Exports Excel (Général, Manche, Équipes) et HTML imprimable</li>
-            <li>Identifiants <code>clubCode</code>, <code>fislyId</code>, <code>federationLevel</code></li>
+            <li>Contrat retour <code>windpointage-federal-1.0</code></li>
+            <li>Exports Excel, HTML et Mode Proclamer</li>
+            <li>Journal d'audit horodaté des décisions Jury</li>
           </ul>
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom:18px;">
         <div class="card">
-          <h3>Contrat d'export fédéral actuel (<code>windpointage-federal-1.0</code>)</h3>
-          <p style="margin-bottom:10px;">Structure exacte produite par <code>exportFederalPackageJson()</code> dans <code>src/lib/export/exporters.ts</code> :</p>
+          <h3>Contrat Amont cible : <code>ffcv-competition-manifest-1.0</code></h3>
+          <p style="margin-bottom:10px;">Flux exposé par <code>ffcv.org</code> (ou ligue) et consommé en 1 clic par WindPointage V2 avant départ :</p>
+          <pre class="code-block">{
+  "schemaVersion": "ffcv-competition-manifest-1.0",
+  "competitionId": "gp-camiers-2026",
+  "title": "Grand Prix de Camiers — Manche Nationale",
+  "dateStart": "2026-10-17",
+  "location": "Camiers Sainte-Cécile (62)",
+  "league": "Hauts-de-France",
+  "level": "national",
+  "organizerClub": "Club de Char à Voile de Camiers",
+  "raceDirector": "Laurent Mercier (Arbitre Fédéral FFCV)",
+  "classes": ["Standart", "Classe 5", "Promo"],
+  "notice": {
+    "tideWindow": "Sam 11h15 – 16h45 • Dim 12h00 – 17h15",
+    "entryFee": "45 € (Jeunes / Promo : 30 €)"
+  },
+  "registrations": [
+    {
+      "sailNumber": "F412",
+      "lastName": "VASSEUR",
+      "firstName": "Aurélien",
+      "className": "Standart",
+      "category": "Senior",
+      "club": "Eolia Berck",
+      "licenseStatus": "verified",
+      "registeredAt": "2026-10-17T08:42:00Z"
+    }
+  ]
+}</pre>
+        </div>
+
+        <div class="card">
+          <h3>Contrat Aval actuel : <code>windpointage-federal-1.0</code></h3>
+          <p style="margin-bottom:10px;">Structure produite par <code>exportFederalPackageJson()</code> pour rattacher les résultats à la même fiche course :</p>
           <pre class="code-block">{
   "schemaVersion": "windpointage-federal-1.0",
   "exportedAt": "2026-05-16T16:40:00.000Z",
@@ -1750,23 +1882,27 @@
   ]
 }</pre>
         </div>
+      </div>
 
-        <div class="card">
-          <h3>Couverture de vérification du moteur métier</h3>
-          <p>Le cœur algorithmique (<code>src/lib/domain/</code>) est découplé de l'interface graphique et couvert par <code>engine.test.ts</code> (<strong>12/12 tests passants</strong>) :</p>
-          <ul class="clean-list" style="margin-bottom:14px;">
+      <div class="card">
+        <h3>Couverture de vérification du moteur métier</h3>
+        <p>Le cœur algorithmique (<code>src/lib/domain/</code>) est découplé de l'interface graphique et couvert par <code>engine.test.ts</code> (<strong>12/12 tests passants</strong>) :</p>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <ul class="clean-list" style="margin:0;">
             <li><strong>Règles de retraits :</strong> FISLY (0 / 1 / 2), Mini 4 (1 toutes les 4 manches), Blokart (4, 10, 16…).</li>
             <li><strong>Barème de manche :</strong> 1er = 0 pt, 2e = 2 pts, 3e = 3 pts, NP/DSQ = N + 1.</li>
             <li><strong>Contrôle de l'arrivée :</strong> détection d'un char pointé ≥ 2 fois après l'arrivée du leader.</li>
             <li><strong>Tour par tour :</strong> construction de la matrice et détection des variations ≥ 6 places.</li>
+          </ul>
+          <ul class="clean-list" style="margin:0;">
             <li><strong>Départage général :</strong> tri des manches conservées, puis comparaison en remontant depuis la dernière manche.</li>
             <li><strong>Classement par équipes :</strong> agrégation Top 3 par club.</li>
-            <li><strong>Grilles de départ :</strong> Grille Morel (seuils 12, 15, 16→18, 19→24, 54, 74→78) et Grille Équitable (équité ≥ 95 % / 100 % sur 6 manches).</li>
+            <li><strong>Grilles de départ :</strong> Grille Morel (seuils 12, 15, 16→18, 19→24, 54, 74→78) et Grille Équitable (équité 100 % sur 6 manches).</li>
             <li><strong>Imports :</strong> collage 6 colonnes tabulé et extraction métadonnées <code>.wpf</code>.</li>
           </ul>
-          <div class="callout ok" style="margin:0;">
-            <strong>Portabilité :</strong> le moteur métier étant en TypeScript pur sans dépendance serveur, il est directement réutilisable dans une PWA hors-ligne, une app desktop (Tauri/Electron) ou un portail web FFCV.
-          </div>
+        </div>
+        <div class="callout ok" style="margin:0;">
+          <strong>Portabilité :</strong> le moteur métier étant en TypeScript pur sans dépendance serveur, il est directement réutilisable dans une PWA hors-ligne sur tablette, une app desktop (Tauri/Electron) ou le futur portail web FFCV.
         </div>
       </div>
     </section>
@@ -1829,15 +1965,15 @@
       <div class="grid-2" style="margin-bottom:22px;">
         <div class="card">
           <span class="badge badge-navy" style="margin-bottom:8px;">Étape 1</span>
-          <h3>Créer ou importer la compétition</h3>
-          <p><strong>Ancien WindPointage :</strong> Menu « Fichier compétition » (<code>.wpf</code>).</p>
-          <p><strong>WindPointage V2 :</strong> Onglet Compétition — renseigner club, date, niveau (Club / Régional / National / FISLY). Ouverture <code>.wpf</code> / <code>.json</code> et sauvegarde en 1 clic.</p>
+          <h3>Charger la compétition du calendrier FFCV</h3>
+          <p><strong>Ancien WindPointage :</strong> Menu « Fichier compétition » (<code>.wpf</code>), saisie manuelle club/date/niveau.</p>
+          <p><strong>WindPointage V2 :</strong> <strong>Cible :</strong> clic direct sur la course déjà préparée sur <code>ffcv.org</code> (avis de course + inscrits vérifiés). <strong>Mode autonome :</strong> création locale ou ouverture <code>.wpf</code> / <code>.json</code> en 1 clic.</p>
         </div>
         <div class="card">
           <span class="badge badge-navy" style="margin-bottom:8px;">Étape 2</span>
-          <h3>Importer la liste des inscrits</h3>
+          <h3>Synchroniser ou importer les inscrits</h3>
           <p><strong>Ancien WindPointage :</strong> Menu « Inscriptions » → Coller 6 colonnes.</p>
-          <p><strong>WindPointage V2 :</strong> Collage 6 colonnes conservé à l'identique + import <code>.xlsx/.ods/.csv</code> + fusion de doublons (<code>F21 → F211</code>).</p>
+          <p><strong>WindPointage V2 :</strong> Actualisation incrémentale des inscrits de dernière minute depuis le site FFCV (sans écraser les ajustements plage) + collage 6 colonnes, import <code>.xlsx/.ods/.csv</code> et fusion de doublons (<code>F21 → F211</code>).</p>
         </div>
         <div class="card">
           <span class="badge badge-navy" style="margin-bottom:8px;">Étape 3</span>
@@ -2005,11 +2141,11 @@
         },
         {
           id: "A5",
-          title: "Connexion à l'Extranet licenciés FFCV",
-          question: "Prévoir un import ou une API de synchronisation des licenciés (vérification licence valide, club, catégorie d'âge) dès le jalon 3 ?",
-          owner: "FFCV / SI",
-          status: "À étudier",
-          options: "Réduirait fortement les erreurs de saisie lors des inscriptions et sécuriserait la remontée des résultats."
+          title: "Flux amont ffcv.org / Ligues, licences myffcv & engagements",
+          question: "Confirmer l'hébergement du calendrier, des avis de course et des inscriptions en ligne sur ffcv.org (ou portails de ligues), le mode de vérification des licences (API myffcv) et la gestion des frais d'engagement ?",
+          owner: "FFCV / SI / Commission Dév.",
+          status: "À trancher",
+          options: "1) Hébergement amont sur ffcv.org (ou ligue) avec chargement 1 clic dans WindPointage • 2) Contrôle licence myffcv en amont • 3) Pré-inscription en ligne + paiement club vs encaissement centralisé."
         },
         {
           id: "A6",
@@ -2432,11 +2568,21 @@
           slug: "grand-prix-berck-2026",
           date: "2026-05-16",
           city: "Berck-sur-Mer",
+          league: "Hauts-de-France",
           clubOrganizer: "Eole Club Berck",
           clubCode: "FFCV-62-ECB",
           federationLevel: "international",
           raceName: "Grand Prix International de Berck",
           groupName: "Mini 4 & Promo",
+          notice: {
+            raceDirector: "Marc Delattre (Arbitre Fédéral FFCV)",
+            tideWindow: "Sam 10h30 – 16h15 • Dim 11h15 – 17h00",
+            entryFee: "40 € (Jeunes : 25 €)"
+          },
+          latePool: [
+            { id: "late-b1", lastName: "BOUCHER", firstName: "Sébastien", className: "Mini 4", category: "Senior", sailNumber: "F189", club: "Eole Club Berck", fislyId: "FRA-189", startPosition: "" },
+            { id: "late-b2", lastName: "DE VOS", firstName: "Niels", className: "Promo", category: "Senior", sailNumber: "B77", club: "De Panne Sand Yacht", fislyId: "BEL-077", startPosition: "" }
+          ],
           competitors: competitors,
           races: [
             { id: "race-1", raceNumber: 1, status: "finished", passages: makePassages([r1, r1, r1], now - 7000000), disqualifiedSailNumbers: [] },
@@ -2450,10 +2596,109 @@
         };
       }
 
+      function createCamiersCalendarCompetition() {
+        var now = Date.now();
+        var competitors = [
+          { id: "cam1", lastName: "VASSEUR", firstName: "Aurélien", className: "Standart", category: "Senior", sailNumber: "F412", club: "Eolia Berck", fislyId: "FRA-412", startPosition: "3 / 12" },
+          { id: "cam2", lastName: "DELACROIX", firstName: "Claire", className: "Standart", category: "Senior", sailNumber: "F118", club: "Blériot Plage", fislyId: "FRA-118", startPosition: "7 / 12" },
+          { id: "cam3", lastName: "LE GALL", firstName: "Hugo", className: "Standart", category: "Senior", sailNumber: "F209", club: "Asnelles CV", fislyId: "FRA-209", startPosition: "1 / 12" },
+          { id: "cam4", lastName: "MOREAU", firstName: "Gauthier", className: "Classe 5", category: "Senior", sailNumber: "F55", club: "Châtelaillon Pertuis", fislyId: "FRA-055", startPosition: "10 / 12" },
+          { id: "cam5", lastName: "LEFEVRE", firstName: "Manon", className: "Classe 5", category: "Senior", sailNumber: "F74", club: "EKS44 Saint-Brevin", fislyId: "FRA-074", startPosition: "5 / 12" },
+          { id: "cam6", lastName: "CARON", firstName: "Julien", className: "Classe 5", category: "Senior", sailNumber: "F131", club: "CCV Camiers", fislyId: "FRA-131", startPosition: "2 / 12" },
+          { id: "cam7", lastName: "PEETERS", firstName: "Tom", className: "Standart", category: "Senior", sailNumber: "B64", club: "Oostduinkerke", fislyId: "BEL-064", startPosition: "9 / 12" },
+          { id: "cam8", lastName: "ROBIN", firstName: "Maëlle", className: "Promo", category: "Cadet", sailNumber: "F284", club: "EKS44 Saint-Brevin", fislyId: "FRA-284", startPosition: "4 / 12" },
+          { id: "cam9", lastName: "GIRARD", firstName: "Léo", className: "Promo", category: "Senior", sailNumber: "F315", club: "EKS44 Saint-Brevin", fislyId: "FRA-315", startPosition: "11 / 12" },
+          { id: "cam10", lastName: "MARTIN", firstName: "Thomas", className: "Standart", category: "Vétéran", sailNumber: "F91", club: "Eolia Berck", fislyId: "FRA-091", startPosition: "6 / 12" },
+          { id: "cam11", lastName: "DUPUIS", firstName: "Inès", className: "Promo", category: "Minime", sailNumber: "F222", club: "Eolia Berck", fislyId: "FRA-222", startPosition: "8 / 12" },
+          { id: "cam12", lastName: "DENIS", firstName: "Romain", className: "Classe 5", category: "Senior", sailNumber: "F148", club: "Blériot Plage", fislyId: "FRA-148", startPosition: "12 / 12" }
+        ];
+        var order1 = ["F412", "F118", "F55", "F209", "F74", "B64", "F131", "F284", "F315", "F91", "F148", "F222"];
+        var passages = [];
+        for (var lap = 0; lap < 2; lap++) {
+          order1.forEach(function (sail, i) {
+            passages.push({ id: "cp-" + lap + "-" + i, sailNumber: sail, timestamp: now - 1200000 + lap * 160000 + i * 3200 });
+          });
+        }
+        return {
+          id: "gp-camiers-2026",
+          slug: "gp-camiers-2026",
+          date: "2026-10-17",
+          city: "Camiers Sainte-Cécile (62)",
+          league: "Hauts-de-France",
+          clubOrganizer: "Club de Char à Voile de Camiers",
+          clubCode: "FFCV-62-CAM",
+          federationLevel: "national",
+          raceName: "Grand Prix de Camiers — Manche Nationale",
+          groupName: "Standart, Classe 5 & Promo",
+          notice: {
+            raceDirector: "Laurent Mercier (Arbitre Fédéral FFCV)",
+            tideWindow: "Sam 11h15 – 16h45 • Dim 12h00 – 17h15",
+            entryFee: "45 € (Jeunes / Promo : 30 €)"
+          },
+          latePool: [
+            { id: "late-c1", lastName: "LEROY", firstName: "Nicolas", className: "Standart", category: "Senior", sailNumber: "F503", club: "Blériot Plage", fislyId: "FRA-503", startPosition: "" },
+            { id: "late-c2", lastName: "GUERIN", firstName: "Élodie", className: "Promo", category: "Cadet", sailNumber: "F399", club: "CCV Camiers", fislyId: "FRA-399", startPosition: "" }
+          ],
+          competitors: competitors,
+          races: [
+            { id: "cam-race-1", raceNumber: 1, status: "in_progress", passages: passages, disqualifiedSailNumbers: [] }
+          ],
+          penalties: [],
+          disqualifiedAllRaces: []
+        };
+      }
+
+      function createPlovanCalendarCompetition() {
+        var now = Date.now();
+        var competitors = [
+          { id: "pl1", lastName: "LE BIHAN", firstName: "Yann", className: "Classe 3", category: "Senior", sailNumber: "F17", club: "CV Baie d'Audierne", fislyId: "FRA-017", startPosition: "2" },
+          { id: "pl2", lastName: "KERGOAT", firstName: "Nolwenn", className: "Classe 3", category: "Senior", sailNumber: "F29", club: "CV Baie d'Audierne", fislyId: "FRA-029", startPosition: "5" },
+          { id: "pl3", lastName: "TANGUY", firstName: "Malo", className: "Classe 5", category: "Senior", sailNumber: "F63", club: "Pentrez Char à Voile", fislyId: "FRA-063", startPosition: "1" },
+          { id: "pl4", lastName: "MORVAN", firstName: "Gwen", className: "Classe 5", category: "Senior", sailNumber: "F84", club: "CV Baie d'Audierne", fislyId: "FRA-084", startPosition: "8" },
+          { id: "pl5", lastName: "HERVE", firstName: "Ronan", className: "Promo", category: "Cadet", sailNumber: "F156", club: "Pentrez Char à Voile", fislyId: "FRA-156", startPosition: "3" },
+          { id: "pl6", lastName: "COAT", firstName: "Enora", className: "Promo", category: "Minime", sailNumber: "F192", club: "Pentrez Char à Voile", fislyId: "FRA-192", startPosition: "6" },
+          { id: "pl7", lastName: "LE ROUX", firstName: "Erwan", className: "Standart", category: "Senior", sailNumber: "F244", club: "Plouescat CV", fislyId: "FRA-244", startPosition: "4" },
+          { id: "pl8", lastName: "DANIEL", firstName: "Kilian", className: "Standart", category: "Senior", sailNumber: "F271", club: "Plouescat CV", fislyId: "FRA-271", startPosition: "7" }
+        ];
+        return {
+          id: "gp-plovan-2026",
+          slug: "gp-plovan-2026",
+          date: "2026-11-07",
+          city: "Plovan (29)",
+          league: "Bretagne",
+          clubOrganizer: "Char à Voile Baie d'Audierne / Ligue Bretagne",
+          clubCode: "FFCV-29-AUD",
+          federationLevel: "national",
+          raceName: "Grand Prix de la Baie d'Audierne — Plovan",
+          groupName: "Classe 3, Classe 5, Standart & Promo",
+          notice: {
+            raceDirector: "Gwenaël Jaffré (Arbitre Fédéral FFCV)",
+            tideWindow: "Sam 12h30 – 17h30 • Dim 13h15 – 17h45",
+            entryFee: "40 € (Jeunes : 25 €)"
+          },
+          latePool: [
+            { id: "late-p1", lastName: "QUERE", firstName: "Brieuc", className: "Classe 5", category: "Senior", sailNumber: "F333", club: "Plouescat CV", fislyId: "FRA-333", startPosition: "" }
+          ],
+          competitors: competitors,
+          races: [
+            { id: "pl-race-1", raceNumber: 1, status: "in_progress", passages: [], disqualifiedSailNumbers: [] }
+          ],
+          penalties: [],
+          disqualifiedAllRaces: []
+        };
+      }
+
+      var FFCV_CALENDAR_CATALOG = [
+        { id: "comp-demo-berck-2026", label: "GP International de Berck", badge: "International / FISLY", meta: "16/05/2026 • Hauts-de-France • 16 inscrits", factory: createDemoCompetition },
+        { id: "gp-camiers-2026", label: "GP de Camiers (Site Vitrine)", badge: "National / GP", meta: "17/10/2026 • Hauts-de-France • 12 inscrits", factory: createCamiersCalendarCompetition },
+        { id: "gp-plovan-2026", label: "GP Baie d'Audierne — Plovan", badge: "National / GP", meta: "07/11/2026 • Bretagne • 8 inscrits (prêt au départ)", factory: createPlovanCalendarCompetition }
+      ];
+
       /* =========================================================
        * 4. STATE
        * ========================================================= */
       var state = {
+        activePresetId: "comp-demo-berck-2026",
         comp: createDemoCompetition(),
         activeSection: "overview",
         activeSbTab: "scoring",
@@ -2597,12 +2842,95 @@
         }).join("");
       }
 
+      function renderCalendarBridge() {
+        var grid = document.getElementById("sb-calendar-grid");
+        var noticeEl = document.getElementById("sb-calendar-notice");
+        if (!grid || !noticeEl) return;
+
+        grid.innerHTML = FFCV_CALENDAR_CATALOG.map(function (item) {
+          var isAct = item.id === state.activePresetId;
+          return (
+            "<button type='button' class='cal-card" + (isAct ? " active" : "") + "' data-preset='" + escapeHtml(item.id) + "'>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;'>" +
+            "<strong style='font-size:13px;color:var(--navy-900);'>" + escapeHtml(item.label) + "</strong>" +
+            "<span class='badge " + (isAct ? "badge-green" : "badge-slate") + "' style='font-size:10.5px;'>" + escapeHtml(isAct ? "Chargée" : item.badge) + "</span>" +
+            "</div>" +
+            "<div style='font-size:11.5px;color:var(--ink-500);'>" + escapeHtml(item.meta) + "</div>" +
+            "</button>"
+          );
+        }).join("");
+
+        var c = state.comp;
+        var n = c.notice || {};
+        var remainingLate = (c.latePool || []).length;
+        noticeEl.innerHTML =
+          "<div><strong>Avis de course (<code>ffcv.org</code>) :</strong> " +
+          escapeHtml(c.clubOrganizer) + " (" + escapeHtml(c.league || "FFCV") + ") • " +
+          "Arbitre : <strong>" + escapeHtml(n.raceDirector || "Direction de course") + "</strong> • " +
+          "Estran : " + escapeHtml(n.tideWindow || "Marée basse") + "</div>" +
+          "<div class='cockpit-group'>" +
+          "<span class='badge badge-green'>" + c.competitors.length + " licences vérifiées</span>" +
+          "<span class='badge badge-slate'>" + (remainingLate > 0 ? remainingLate + " retardataire(s) en attente" : "Inscrits à jour") + "</span>" +
+          "</div>";
+
+        var syncBtn = document.getElementById("sb-sync-late-btn");
+        if (syncBtn) {
+          syncBtn.disabled = remainingLate === 0;
+          syncBtn.textContent = remainingLate > 0
+            ? "Actualiser retardataires (+" + remainingLate + " sur ffcv.org)"
+            : "Liste inscrits à jour";
+        }
+      }
+
+      function loadCalendarPreset(presetId) {
+        var found = FFCV_CALENDAR_CATALOG.find(function (p) { return p.id === presetId; });
+        if (!found) return;
+        state.activePresetId = found.id;
+        state.comp = found.factory();
+        var lastRace = state.comp.races[state.comp.races.length - 1];
+        var rid = lastRace ? lastRace.id : "";
+        state.selectedRaceId = rid;
+        state.s100RaceId = rid;
+        state.lblRaceId = rid;
+        state.s100Page = 0;
+        state.s100SelectedIdx = null;
+        state.s100ShowAnomalies = false;
+        state.lastBalancedGrid = null;
+        document.getElementById("sb-warning-box").hidden = true;
+        document.getElementById("sb-unknown-box").hidden = true;
+        document.getElementById("sb-sync-feedback").textContent = "Compétition chargée depuis le calendrier FFCV.";
+        renderAllSandbox();
+        renderLivePreview();
+      }
+
+      function syncLateRegistrations() {
+        var pool = state.comp.latePool || [];
+        if (pool.length === 0) return;
+        var added = [];
+        pool.forEach(function (pilot) {
+          var exists = state.comp.competitors.some(function (c) {
+            return normalizeSailNumber(c.sailNumber) === normalizeSailNumber(pilot.sailNumber);
+          });
+          if (!exists) {
+            state.comp.competitors.push(pilot);
+            added.push(pilot.sailNumber);
+          }
+        });
+        state.comp.latePool = [];
+        state.lastBalancedGrid = null;
+        document.getElementById("sb-sync-feedback").textContent =
+          "+" + added.length + " inscrit(s) ajouté(s) (" + added.join(", ") + ") sans toucher aux manches en cours.";
+        renderAllSandbox();
+        renderLivePreview();
+      }
+
       function renderScoringCockpit() {
         var comp = state.comp;
         var race = getRaceById(state.selectedRaceId);
         if (!race) return;
         state.selectedRaceId = race.id;
 
+        document.getElementById("sb-comp-name").textContent = comp.raceName;
         document.getElementById("sb-comp-stats").textContent = comp.competitors.length + " chars • " + comp.races.length + " manches";
         populateRaceSelect(document.getElementById("sb-race-select"), race.id);
 
@@ -2909,7 +3237,18 @@
       function renderResults() {
         var comp = state.comp;
         var rule = document.getElementById("res-rule-select").value;
-        var classF = document.getElementById("res-class-select").value;
+        var classSel = document.getElementById("res-class-select");
+        var prevClass = classSel.value || "ALL";
+        var classesList = [];
+        comp.competitors.forEach(function (c) {
+          if (classesList.indexOf(c.className) === -1) classesList.push(c.className);
+        });
+        classesList.sort();
+        classSel.innerHTML = "<option value='ALL'>Scratch (toutes classes)</option>" +
+          classesList.map(function (cl) {
+            return "<option value='" + escapeHtml(cl) + "'" + (cl === prevClass ? " selected" : "") + ">Classe : " + escapeHtml(cl) + "</option>";
+          }).join("");
+        var classF = classSel.value;
         var catSel = document.getElementById("res-cat-select");
         var prevCat = catSel.value || "ALL";
         var cats = [];
@@ -3024,6 +3363,8 @@
         var race = comp.races.find(function (r) { return r.status === "in_progress"; }) || comp.races[comp.races.length - 1];
         if (!race) return;
 
+        document.getElementById("live-race-title").textContent = comp.raceName;
+        document.getElementById("live-meta-sub").innerHTML = escapeHtml(comp.clubOrganizer + " • " + comp.city + " (" + comp.date + ") • ") + "<code>/live/" + escapeHtml(comp.slug) + "</code>";
         var fav = normalizeSailNumber(document.getElementById("live-fav-input").value);
         document.getElementById("live-sync-time").textContent = "MAJ " + new Date().toLocaleTimeString("fr-FR");
         document.getElementById("live-ticker-head").textContent = "Derniers passages pointés — Manche " + race.raceNumber + " (" + race.passages.length + ")";
@@ -3059,6 +3400,7 @@
       }
 
       function renderAllSandbox() {
+        renderCalendarBridge();
         renderScoringCockpit();
         renderSheet100();
         renderLapByLap();
@@ -3193,19 +3535,16 @@
         });
 
         document.getElementById("sb-reset-btn").addEventListener("click", function () {
-          state.comp = createDemoCompetition();
-          state.selectedRaceId = "race-3";
-          state.s100RaceId = "race-3";
-          state.lblRaceId = "race-3";
-          state.s100Page = 0;
-          state.s100SelectedIdx = null;
-          state.s100ShowAnomalies = false;
-          state.lastBalancedGrid = null;
-          document.getElementById("sb-warning-box").hidden = true;
-          document.getElementById("sb-unknown-box").hidden = true;
-          renderAllSandbox();
-          renderLivePreview();
+          loadCalendarPreset("comp-demo-berck-2026");
+          document.getElementById("sb-sync-feedback").textContent = "";
         });
+
+        document.getElementById("sb-calendar-grid").addEventListener("click", function (e) {
+          var card = e.target.closest(".cal-card");
+          if (card) loadCalendarPreset(card.getAttribute("data-preset"));
+        });
+
+        document.getElementById("sb-sync-late-btn").addEventListener("click", syncLateRegistrations);
 
         // Scoring cockpit controls
         document.getElementById("sb-race-select").addEventListener("change", function () {
